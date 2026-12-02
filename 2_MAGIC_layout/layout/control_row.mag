@@ -1,0 +1,34 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 20 51 25 56
+rect 29 76 34 81
+rect 344 60 349 65
+rect 416 60 421 65
+<< m234contact >>
+rect 83 54 88 59
+rect 209 54 214 59
+<< metal4 >>
+rect 83 54 214 59
+use inv_10_20 c0inv
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 27 127
+use clkbuf ckbuf
+timestamp 1
+transform 1 0 27 0 1 0
+box 0 0 108 127
+use clkgen2 ckgen
+timestamp 1
+transform 1 0 135 0 1 0
+box 0 0 306 127
+<< labels >>
+rlabel metal3 84 55 85 56 0 clk
+rlabel metal2 345 62 346 63 0 pre_b
+rlabel metal2 417 62 418 63 0 ev
+rlabel metal2 21 53 22 54 0 cinb
+rlabel metal2 3 78 4 79 0 cin
+rlabel metal2 30 78 31 79 0 ck0
+<< end >>

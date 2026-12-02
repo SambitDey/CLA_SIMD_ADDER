@@ -1,0 +1,119 @@
+.subckt clkgen2_pex clk pre_b ev
+
+M1000 y clk vdd vdd CMOSP w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1001 vdd ckd_b y vdd CMOSP w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1002 nandb_a_28_10h clk gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1003 y ckd_b nandb_a_28_10h gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1004 yp y vdd vdd CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=1.944p ps=8.28u
+M1005 yp y gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1006 y clk vdd vdd CMOSP w=1.8u l=0.18u
++  ad=2.268p pd=9.72u as=17.1234p ps=75.42u
+M1007 vdd ckd_b y vdd CMOSP w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1008 nand_a_28_10h clk gnd gnd CMOSN w=1.8u l=0.18u
++  ad=1.134p pd=4.86u as=8.8047p ps=43.92u
+M1009 y ckd_b nand_a_28_10h gnd CMOSN w=1.8u l=0.18u
++  ad=1.944p pd=9.36u as=0 ps=0
+M1010 pre_b yp vdd vdd CMOSP w=3.6u l=0.18u
++  ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1011 vdd yp pre_b vdd CMOSP w=3.6u l=0.18u
++  ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1012 pre_b yp vdd vdd CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1013 pre_b yp gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1014 gnd yp pre_b gnd CMOSN w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1015 pre_b yp gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1016 ye y vdd vdd CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0 ps=0
+M1017 ye y gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0 ps=0
+M1018 ev ye vdd vdd CMOSP w=3.6u l=0.18u
++  ad=4.212p pd=16.74u as=0 ps=0
+M1019 vdd ye ev vdd CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1020 ev ye vdd vdd CMOSP w=3.6u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1021 ev ye gnd gnd CMOSN w=1.8u l=0.18u
++  ad=2.106p pd=9.54u as=0 ps=0
+M1022 gnd ye ev gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1023 ev ye gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0 pd=0 as=0 ps=0
+M1024 vdd clk dly_d1 vdd CMOSP w=0.54u l=0.18u
++  ad=0.1701p pd=1.17u as=0.2916p ps=2.16u
+M1025 vdd dly_d2 ckd_b vdd CMOSP w=0.54u l=0.18u
++  ad=0.2916p pd=2.16u as=0.2916p ps=2.16u
+M1026 gnd dly_d1 dly_d2 gnd CMOSN w=0.27u l=0.18u
++  ad=0.2268p pd=1.98u as=0.2268p ps=1.98u
+M1027 dly_nc0 dly_d1 vdd vdd CMOSP w=0.54u l=0.18u
++  ad=0.2916p pd=2.16u as=0.1701p ps=1.17u
+M1028 gnd clk dly_d1 gnd CMOSN w=0.27u l=0.18u
++  ad=0.1215p pd=1.08u as=0.2268p ps=1.98u
+M1029 gnd dly_d2 ckd_b gnd CMOSN w=0.27u l=0.18u
++  ad=0.2268p pd=1.98u as=0.2268p ps=1.98u
+M1030 vdd dly_d1 dly_d2 vdd CMOSP w=0.54u l=0.18u
++  ad=0.2916p pd=2.16u as=0.2916p ps=2.16u
+M1031 dly_nc0 dly_d1 gnd gnd CMOSN w=0.27u l=0.18u
++  ad=0.2268p pd=1.98u as=0.1215p ps=1.08u
+C0 ye y 0.00638f
+C1 nand_a_28_10h ckd_b 0
+C2 dly_d2 dly_nc0 0.13278f
+C3 nand_a_28_10h gnd 0
+C4 clk ckd_b 0.69783f
+C5 nandb_a_28_10h gnd 0
+C6 dly_d1 clk 0.26597f
+C7 clk vdd 0.22694f
+C8 clk gnd 0.08114f
+C9 nand_a_28_10h y 0.01601f
+C10 nandb_a_28_10h y 0.01601f
+C11 y clk 0.10051f
+C12 pre_b yp 0.17341f
+C13 vdd ev 0.65769f
+C14 yp vdd 0.34526f
+C15 vdd ckd_b 0.2446f
+C16 gnd ev 0.31563f
+C17 pre_b vdd 0.6596f
+C18 yp gnd 0.18815f
+C19 gnd ckd_b 0.07124f
+C20 dly_d1 vdd 0.0786f
+C21 ye ev 0.17341f
+C22 pre_b gnd 0.31563f
+C23 nand_a_28_10h clk 0
+C24 dly_d1 gnd 0.02839f
+C25 ye vdd 0.34526f
+C26 ye gnd 0.18815f
+C27 nandb_a_28_10h clk 0
+C28 dly_d1 dly_nc0 0.01167f
+C29 vdd dly_nc0 0.03833f
+C30 gnd dly_nc0 0.02621f
+C31 yp y 0.01532f
+C32 y ckd_b 0.14996f
+C33 dly_d2 ckd_b 0.04559f
+C34 pre_b y 0.15382f
+C35 y vdd 0.66319f
+C36 dly_d1 dly_d2 0.06666f
+C37 dly_d2 vdd 0.05851f
+C38 y gnd 0.09048f
+C39 dly_d2 gnd 0.0617f
+C40 dly_nc0 0 0.31145f
+C41 dly_d2 0 0.62851f
+C42 dly_d1 0 0.95503f
+C43 ev 0 1.75711f
+C44 ye 0 2.0564f
+C45 pre_b 0 1.29191f
+C46 yp 0 2.0564f
+C47 y 0 4.36734f
+C48 ckd_b 0 3.08761f
+C49 clk 0 2.91939f
+C50 gnd 0 1.43969f
+C51 vdd 0 23.11262f
+.ends

@@ -1,0 +1,24 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 56 60 61 65
+<< m234contact >>
+rect 20 45 25 50
+rect 38 45 43 50
+<< metal4 >>
+rect 20 45 43 50
+use inv_30_60 b1
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 36 127
+use inv_120_240 b2
+timestamp 1
+transform 1 0 36 0 1 0
+box 0 0 72 127
+<< labels >>
+rlabel metal2 57 62 58 63 0 clk
+rlabel metal3 21 46 22 47 0 ckb
+rlabel metal2 3 78 4 79 0 ck0
+<< end >>

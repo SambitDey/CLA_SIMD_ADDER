@@ -1,0 +1,35 @@
+tb_tpd_0
+.include TSMC_180nm.txt
+.include cla8.cir
+.global vdd gnd
+VDD vdd gnd {SUPPLY}
+V_CK ck0 gnd pulse(0 {SUPPLY} 1.99n 20p 20p 0.98n 2n)
+X_B1 ck0 ckb inv wn=30 wp=60
+X_B2 ckb clk inv wn=240 wp=480
+V_M mode gnd {0*SUPPLY}
+V_A0 a0 gnd {SUPPLY}
+V_A1 a1 gnd {SUPPLY}
+V_A2 a2 gnd {SUPPLY}
+V_A3 a3 gnd {SUPPLY}
+V_A4 a4 gnd {SUPPLY}
+V_A5 a5 gnd {SUPPLY}
+V_A6 a6 gnd {SUPPLY}
+V_A7 a7 gnd {SUPPLY}
+V_B0 b0 gnd 0
+V_B1 b1 gnd 0
+V_B2 b2 gnd 0
+V_B3 b3 gnd 0
+V_B4 b4 gnd 0
+V_B5 b5 gnd 0
+V_B6 b6 gnd 0
+V_B7 b7 gnd 0
+V_CI cin gnd pwl(0 0 6.875n 0 6.925n {SUPPLY} 8.3n {SUPPLY} 8.35n 0)
+X_DUT a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin mode clk q0 q1 q2 q3 q4 q5 q6 q7 qc4 qc8 s0 s1 s2 s3 s4 s5 s6 s7 c4 c8 simd8_top
+.control
+    tran 1p 9n
+    meas tran s3_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1 TD=6.8n
+    meas tran c4_lh TRIG v(cin) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1 TD=6.8n
+    meas tran s7_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s7) VAL=0.9 FALL=1 TD=6.8n
+    meas tran c8_lh TRIG v(cin) VAL=0.9 RISE=1 TARG v(c8) VAL=0.9 RISE=1 TD=6.8n
+.endc
+.end

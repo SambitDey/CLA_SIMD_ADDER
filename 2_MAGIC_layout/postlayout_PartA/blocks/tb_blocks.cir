@@ -1,0 +1,69 @@
+tb_blocks
+.include ../TSMC_180nm.txt
+.include ../../../1_PartA_NGSPICE_schematic/gates.cir
+.include ../../../1_PartA_NGSPICE_schematic/dyn_cells.cir
+.include ../../../1_PartA_NGSPICE_schematic/clkgen2.cir
+.include pg_bit_pexs.cir
+.include xor2s_pexs.cir
+.include clkgen2_pexs.cir
+.global vdd gnd
+
+VDD vdd gnd {SUPPLY}
+V_X  x  gnd pulse(0 {SUPPLY} 1n 30p 30p 1.97n 4n)
+V_XB xb gnd pulse({SUPPLY} 0 1n 30p 30p 1.97n 4n)
+V_CK ck gnd pulse(0 {SUPPLY} 1n 20p 20p 1.98n 4n)
+
+.subckt drv x xb d db
+X1 x db inv wn=20 wp=40
+X2 xb d inv wn=20 wp=40
+.ends
+X_DA1 x xb a1 an1 drv
+X_PG1 a1 an1 vdd gnd p1 g1 pg_bitc
+X_LP1 p1 lp1 inv wn=10 wp=20
+X_LG1 g1 lg1 inv wn=10 wp=20
+X_DA2 x xb a2 an2 drv
+X_PG2 a2 an2 vdd gnd p2 g2 pg_bit_pex
+X_LP2 p2 lp2 inv wn=10 wp=20
+X_LG2 g2 lg2 inv wn=10 wp=20
+
+X_DS1 x xb c1 cn1 drv
+X_S1 vdd c1 cn1 s1 xor2s
+X_LS1 s1 ls1 inv wn=10 wp=20
+X_DS2 x xb c2 cn2 drv
+X_S2 vdd c2 cn2 s2 xor2s_pex
+X_LS2 s2 ls2 inv wn=10 wp=20
+
+X_C1 ck ckb1 inv wn=30 wp=60
+X_C2 ckb1 clk1 inv wn=120 wp=240
+X_G1 clk1 pre1 ev1 clkgen2 wd=3 wl=3
+C_P1 pre1 gnd 60f
+C_E1 ev1 gnd 60f
+X_C3 ck ckb2 inv wn=30 wp=60
+X_C4 ckb2 clk2 inv wn=120 wp=240
+X_G2 clk2 pre2 ev2 clkgen2_pex
+C_P2 pre2 gnd 60f
+C_E2 ev2 gnd 60f
+
+.control
+    tran 1p 8n
+    foreach k 1 2
+        meas tran pf$k TRIG v(a$k) VAL=0.9 RISE=2 TARG v(p$k) VAL=0.9 FALL=2
+        meas tran pr$k TRIG v(a$k) VAL=0.9 FALL=2 TARG v(p$k) VAL=0.9 RISE=2
+        meas tran gr$k TRIG v(a$k) VAL=0.9 RISE=2 TARG v(g$k) VAL=0.9 RISE=2
+        meas tran gf$k TRIG v(a$k) VAL=0.9 FALL=2 TARG v(g$k) VAL=0.9 FALL=2
+        meas tran sf$k TRIG v(c$k) VAL=0.9 RISE=2 TARG v(s$k) VAL=0.9 FALL=2
+        meas tran sr$k TRIG v(c$k) VAL=0.9 FALL=2 TARG v(s$k) VAL=0.9 RISE=2
+        meas tran evf$k TRIG v(clk$k) VAL=0.9 RISE=2 TARG v(ev$k) VAL=0.9 FALL=2
+        meas tran evr$k TRIG v(clk$k) VAL=0.9 RISE=2 TARG v(ev$k) VAL=0.9 RISE=2
+        meas tran prf$k TRIG v(clk$k) VAL=0.9 RISE=2 TARG v(pre$k) VAL=0.9 FALL=2
+    end
+    meas tran ipg1 AVG i(VDD) FROM=1n TO=5n
+    echo "RES pg p fall/rise  sch" $&pf1 $&pr1 " pex" $&pf2 $&pr2
+    echo "RES pg g rise/fall  sch" $&gr1 $&gf1 " pex" $&gr2 $&gf2
+    echo "RES sum fall/rise   sch" $&sf1 $&sr1 " pex" $&sf2 $&sr2
+    echo "RES clk->ev fall/rise sch" $&evf1 $&evr1 " pex" $&evf2 $&evr2
+    echo "RES clk->pre_b fall sch" $&prf1 " pex" $&prf2
+    set curplottitle="Sambit Dey 2025112018 Part1 Q5 - blocks schematic vs post-layout"
+    hardcopy blocks_pg.ps v(a1) v(p1)+2 v(p2)+2 v(g1)+4 v(g2)+4
+.endc
+.end

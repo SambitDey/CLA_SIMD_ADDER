@@ -1,0 +1,66 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 47 76 52 81
+rect 101 76 106 81
+rect 173 55 178 60
+rect 182 76 187 81
+rect 236 55 241 60
+rect 245 76 250 81
+rect 299 55 304 60
+<< m234contact >>
+rect 20 108 25 113
+rect 56 18 61 23
+rect 65 99 70 104
+rect 74 108 79 113
+rect 110 18 115 23
+rect 119 108 124 113
+rect 128 99 133 104
+rect 191 18 196 23
+rect 200 36 205 41
+rect 209 108 214 113
+rect 254 18 259 23
+rect 272 36 277 41
+<< metal4 >>
+rect 20 108 79 113
+rect 56 18 259 23
+rect 65 99 133 104
+rect 119 108 214 113
+rect 200 36 277 41
+use yfoot foot
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 45 127
+use ystage0 s0
+timestamp 1
+transform 1 0 45 0 1 0
+box 0 0 54 127
+use ystage1 s1
+timestamp 1
+transform 1 0 99 0 1 0
+box 0 0 81 127
+use ystage2 s2
+timestamp 1
+transform 1 0 180 0 1 0
+box 0 0 63 127
+use ystage3 s3
+timestamp 1
+transform 1 0 243 0 1 0
+box 0 0 63 127
+<< labels >>
+rlabel metal2 174 57 175 58 0 gp10
+rlabel metal2 237 57 238 58 0 gp20
+rlabel metal2 300 57 301 58 0 gp30
+rlabel metal3 21 109 22 110 0 yv
+rlabel metal3 66 100 67 101 0 y0
+rlabel metal3 120 109 121 110 0 y1
+rlabel metal3 201 37 202 38 0 y2
+rlabel metal2 3 78 4 79 0 ev
+rlabel metal2 48 78 49 79 0 p0
+rlabel metal3 57 19 58 20 0 pre_b
+rlabel metal2 102 78 103 79 0 p1
+rlabel metal2 183 78 184 79 0 p2
+rlabel metal2 246 78 247 79 0 p3
+<< end >>

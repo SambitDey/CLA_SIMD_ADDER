@@ -1,0 +1,102 @@
+tb_power_mode0
+.include TSMC_180nm.txt
+.include gates.cir
+.include dff.cir
+.include simd8_pex.cir
+.global vdd gnd
+.param SUPPLY=1.8
+VDD vdd gnd {SUPPLY}
+V_CK ck0 gnd pulse(0 {SUPPLY} 1315p 20p 20p 642p 1325p)
+V_A0 a0 gnd pwl(0 0.0 2027p 0.0 2047p 1.8 4678p 1.8 4698p 0.0 6002p 0.0 6022p 1.8 8652p 1.8 8672p 0.0 9978p 0.0 9998p 1.8 11302p 1.8 11322p 0.0 13952p 0.0 13972p 1.8)
+V_B0 b0 gnd pwl(0 0.0 6005p 0.0 6025p 1.8 11306p 1.8 11326p 0.0 12630p 0.0 12650p 1.8)
+V_A1 a1 gnd pwl(0 0.0 2033p 0.0 2054p 1.8 4684p 1.8 4704p 0.0 6008p 0.0 6028p 1.8 11308p 1.8 11328p 0.0 13958p 0.0 13978p 1.8)
+V_B1 b1 gnd pwl(0 0.0 12636p 0.0 12656p 1.8)
+V_A2 a2 gnd pwl(0 0.0 2039p 0.0 2060p 1.8 4690p 1.8 4710p 0.0 6014p 0.0 6034p 1.8 8664p 1.8 8684p 0.0 9990p 0.0 10010p 1.8 11314p 1.8 11334p 0.0 12640p 0.0 12660p 1.8)
+V_B2 b2 gnd pwl(0 0.0 8667p 0.0 8687p 1.8 9992p 1.8 10012p 0.0 13968p 0.0 13988p 1.8)
+V_A3 a3 gnd pwl(0 0.0 2045p 0.0 2066p 1.8 4696p 1.8 4716p 0.0 6020p 0.0 6040p 1.8 11320p 1.8 11340p 0.0 12646p 0.0 12666p 1.8)
+V_B3 b3 gnd pwl(0 0.0 13974p 0.0 13994p 1.8)
+V_A4 a4 gnd pwl(0 0.0 2052p 0.0 2072p 1.8 4702p 1.8 4722p 0.0 6026p 0.0 6046p 1.8 7352p 1.8 7372p 0.0 10002p 0.0 10022p 1.8 11326p 1.8 11346p 0.0 12652p 0.0 12672p 1.8)
+V_B4 b4 gnd pwl(0 0.0 8679p 0.0 8699p 1.8 10004p 1.8 10024p 0.0 13980p 0.0 14000p 1.8)
+V_A5 a5 gnd pwl(0 0.0 2058p 0.0 2078p 1.8 4708p 1.8 4728p 0.0 6032p 0.0 6052p 1.8 7358p 1.8 7378p 0.0 8682p 0.0 8702p 1.8 11332p 1.8 11352p 0.0 12658p 0.0 12678p 1.8)
+V_B5 b5 gnd pwl(0 0.0 13986p 0.0 14006p 1.8)
+V_A6 a6 gnd pwl(0 0.0 2064p 0.0 2084p 1.8 4714p 1.8 4734p 0.0 6038p 0.0 6058p 1.8 7364p 1.8 7384p 0.0 10014p 0.0 10034p 1.8 11338p 1.8 11358p 0.0 13988p 0.0 14008p 1.8)
+V_B6 b6 gnd pwl(0 0.0 8691p 0.0 8711p 1.8 10016p 1.8 10036p 0.0 12666p 0.0 12686p 1.8)
+V_A7 a7 gnd pwl(0 0.0 2070p 0.0 2090p 1.8 4720p 1.8 4740p 0.0 6044p 0.0 6064p 1.8 7370p 1.8 7390p 0.0 8694p 0.0 8714p 1.8 10020p 1.8 10040p 0.0 11344p 0.0 11364p 1.8 12670p 1.8 12690p 0.0 13994p 0.0 14014p 1.8)
+V_B7 b7 gnd pwl(0 0.0 11348p 0.0 11368p 1.8)
+V_CI cin_d gnd pwl(0 0.0 3400p 0.0 3420p 1.8 4726p 1.8 4746p 0.0 8700p 0.0 8720p 1.8 10026p 1.8 10046p 0.0 11350p 0.0 11370p 1.8)
+X_TBCIN cin_d cla0_clk cin dff
+V_M mode gnd 0
+.tran 2p 18.55n
+.control
+    run
+    meas tran iavg AVG i(VDD) FROM=3.975n TO=17.225n
+    let pavg = -iavg*1.8
+    print pavg
+    linearize v(q0) v(q1) v(q2) v(q3) v(q4) v(q5) v(q6) v(q7) v(qc4) v(qc8)
+    let dt = time[1]-time[0]
+    let errs = 0
+    let idx = floor((5285p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 1: FF+00+0 -> " $&got "(expect 255)"
+    if got ne 255
+        let errs = errs + 1
+    end
+    let idx = floor((6610p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 2: FF+00+1 -> " $&got "(expect 256)"
+    if got ne 256
+        let errs = errs + 1
+    end
+    let idx = floor((7935p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 3: 00+00+0 -> " $&got "(expect 0)"
+    if got ne 0
+        let errs = errs + 1
+    end
+    let idx = floor((9260p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 4: FF+01+0 -> " $&got "(expect 256)"
+    if got ne 256
+        let errs = errs + 1
+    end
+    let idx = floor((10585p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 5: 0F+01+0 -> " $&got "(expect 16)"
+    if got ne 16
+        let errs = errs + 1
+    end
+    let idx = floor((11910p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 6: AA+55+1 -> " $&got "(expect 256)"
+    if got ne 256
+        let errs = errs + 1
+    end
+    let idx = floor((13235p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 7: 7F+01+0 -> " $&got "(expect 128)"
+    if got ne 128
+        let errs = errs + 1
+    end
+    let idx = floor((14560p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 8: 80+80+1 -> " $&got "(expect 257)"
+    if got ne 257
+        let errs = errs + 1
+    end
+    let idx = floor((15885p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 9: 3C+C3+1 -> " $&got "(expect 256)"
+    if got ne 256
+        let errs = errs + 1
+    end
+    let idx = floor((17210p)/dt)
+    let got = (v(q0)[idx] gt 0.9) + 2*(v(q1)[idx] gt 0.9) + 4*(v(q2)[idx] gt 0.9) + 8*(v(q3)[idx] gt 0.9) + 16*(v(q4)[idx] gt 0.9) + 32*(v(q5)[idx] gt 0.9) + 64*(v(q6)[idx] gt 0.9) + 128*(v(q7)[idx] gt 0.9) + 256*(v(qc8)[idx] gt 0.9)
+    echo "vector 10: FF+FF+1 -> " $&got "(expect 511)"
+    if got ne 511
+        let errs = errs + 1
+    end
+    print errs
+    set curplottitle="Sambit Dey 2025112018 Part2 Q4b - post-layout SIMD adder, SIMD_MODE = 0 (8-bit), 10 vectors at T = 1.325 ns"
+    plot v(ck0) v(cin)+2 v(q0)+4 v(q3)+6 v(qc4)+8 v(q4)+10 v(q7)+12 v(qc8)+14
+.endc
+.end

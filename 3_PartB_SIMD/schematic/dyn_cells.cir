@@ -1,0 +1,90 @@
+.subckt dff_qb d clk q qb wn=20 wp=40 wo=1
+    X_P1 n1 d vdd pfet w={wp}
+    X_P2 x clk n1 pfet w={wp}
+    X_N1 x d gnd nfet w={wn}
+
+    X_P3 y clk vdd pfet w={wp}
+    X_N2 y x n2 nfet w={wn}
+    X_N3 n2 clk gnd nfet w={wn}
+
+    X_P4 qb y vdd pfet w={wp}
+    X_N4 qb y n3 nfet w={wn}
+    X_N5 n3 clk gnd nfet w={wn}
+
+    X_OUT qb q inv wn={wo*wn} wp={wo*wp}
+.ends
+
+.subckt xor2c a an b bn out wn=10 wp=20
+    X_P1 n1 a vdd pfet w={2*wp}
+    X_P2 out bn n1 pfet w={2*wp}
+    X_P3 n2 an vdd pfet w={2*wp}
+    X_P4 out b n2 pfet w={2*wp}
+    X_N1 n3 a gnd nfet w={2*wn}
+    X_N2 out b n3 nfet w={2*wn}
+    X_N3 n4 an gnd nfet w={2*wn}
+    X_N4 out bn n4 nfet w={2*wn}
+.ends
+
+.subckt xor2s a b bn out wn=10 wp=20
+    X_INa a an inv wn={wn} wp={wp}
+    X_C a an b bn out xor2c wn={wn} wp={wp}
+.ends
+
+.subckt pg_bitc a an b bn p g
+    X_XOR a an b bn p xor2c
+    X_NOR an bn g nor2
+.ends
+
+.subckt carry_byp p0 p1 p2 p3 g0 g1 g2 g3 c0 P10 P20 P30 pre_b ev c1 c2 c3 c4 n1 n2 n3
++ wf=200 wc=200 w0=80 w1=60 w2=40 w3=30 wg0=60 wg1=20 wg2=20 wg3=20
++ wpre0=30 wpre1=24 wpre2=24 wpre3=24 wk=3 wb1=40 wb2=40 wb3=40 ciwn=10 ciwp=40 wpn0=16
+    X_FOOT vg ev gnd nfet w={wf}
+    X_C0 n0 c0 vg nfet w={wc}
+    X_P0 n1 p0 n0 nfet w={w0}
+    X_P1 n2 p1 n1 nfet w={w1}
+    X_P2 n3 p2 n2 nfet w={w2}
+    X_P3 n4 p3 n3 nfet w={w3}
+
+    X_PRE0 n0 pre_b vdd pfet w={wpn0}
+    X_B1 n2 P10 n0 nfet w={wb1}
+    X_B2 n3 P20 n0 nfet w={wb2}
+    X_B3 n4 P30 n0 nfet w={wb3}
+
+    X_G0 n1 g0 vg nfet w={wg0}
+    X_G1 n2 g1 vg nfet w={wg1}
+    X_G2 n3 g2 vg nfet w={wg2}
+    X_G3 n4 g3 vg nfet w={wg3}
+
+    X_PRE1 n1 pre_b vdd pfet w={wpre0}
+    X_PRE2 n2 pre_b vdd pfet w={wpre1}
+    X_PRE3 n3 pre_b vdd pfet w={wpre2}
+    X_PRE4 n4 pre_b vdd pfet w={wpre3}
+
+    X_K1 n1 c1 vdd pfet w={wk}
+    X_K2 n2 c2 vdd pfet w={wk}
+    X_K3 n3 c3 vdd pfet w={wk}
+    X_K4 n4 c4 vdd pfet w={wk}
+
+    X_I1 n1 c1 inv wn={ciwn} wp={ciwp}
+    X_I2 n2 c2 inv wn={ciwn} wp={ciwp}
+    X_I3 n3 c3 inv wn={ciwn} wp={ciwp}
+    X_I4 n4 c4 inv wn={ciwn} wp={ciwp}
+.ends
+
+.subckt grp_pd p0 p1 p2 p3 pre_b ev P10 P20 P30 wfp=60 wy0=60 wy1=40 wy2=30 wy3=20 wpp=20 wkp=3
+    X_FT yv ev gnd nfet w={wfp}
+    X_Y0 y0 p0 yv nfet w={wy0}
+    X_Y1 y1 p1 y0 nfet w={wy1}
+    X_Y2 y2 p2 y1 nfet w={wy2}
+    X_Y3 y3 p3 y2 nfet w={wy3}
+    X_R0 y0 pre_b vdd pfet w={wpp}
+    X_R1 y1 pre_b vdd pfet w={wpp}
+    X_R2 y2 pre_b vdd pfet w={wpp}
+    X_R3 y3 pre_b vdd pfet w={wpp}
+    X_K1 y1 P10 vdd pfet w={wkp}
+    X_K2 y2 P20 vdd pfet w={wkp}
+    X_K3 y3 P30 vdd pfet w={wkp}
+    X_I1 y1 P10 inv wn=10 wp=40
+    X_I2 y2 P20 inv wn=10 wp=40
+    X_I3 y3 P30 inv wn=10 wp=40
+.ends

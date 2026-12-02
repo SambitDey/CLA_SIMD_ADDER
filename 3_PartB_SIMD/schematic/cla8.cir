@@ -1,0 +1,92 @@
+.include gates.cir
+.include dff.cir
+.include dyn_cells.cir
+.include clkgen2.cir
+.param WD=3
+.param WL=3
+
+.subckt adder4_dyn ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
++ c0 c0b clk s0 s1 s2 s3 c4
+    X_PG0 ra0 ra0b rb0 rb0b p0 g0 pg_bitc
+    X_PG1 ra1 ra1b rb1 rb1b p1 g1 pg_bitc
+    X_PG2 ra2 ra2b rb2 rb2b p2 g2 pg_bitc
+    X_PG3 ra3 ra3b rb3 rb3b p3 g3 pg_bitc
+    X_CG  clk pre_b ev clkgen2 wd={WD} wl={WL}
+    X_GP p0 p1 p2 p3 pre_b ev gp10 gp20 gp30 grp_pd
+    X_CLA p0 p1 p2 p3 g0 g1 g2 g3 c0 gp10 gp20 gp30 pre_b ev c1 c2 c3 c4 n1 n2 n3 carry_byp
+    X_S0 p0 c0 c0b s0 xor2s
+    X_S1 p1 c1 n1 s1 xor2s
+    X_S2 p2 c2 n2 s2 xor2s
+    X_S3 p3 c3 n3 s3 xor2s
+.ends
+
+.subckt carry_gate c mode out outb
+    X_I mode modeb inv wn=10 wp=20
+    X_N c modeb x nand2 wn=10 wp=20
+    X_B x out inv wn=60 wp=120
+    X_O out outb inv wn=10 wp=20
+.ends
+
+.subckt inreg4 a0 a1 a2 a3 b0 b1 b2 b3 clk ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3
++ ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
+    X_FA0 a0 clk ra0 ra0b dff_qb
+    X_FA1 a1 clk ra1 ra1b dff_qb
+    X_FA2 a2 clk ra2 ra2b dff_qb
+    X_FA3 a3 clk ra3 ra3b dff_qb
+    X_FB0 b0 clk rb0 rb0b dff_qb
+    X_FB1 b1 clk rb1 rb1b dff_qb
+    X_FB2 b2 clk rb2 rb2b dff_qb
+    X_FB3 b3 clk rb3 rb3b dff_qb
+.ends
+
+.subckt outreg d clk q
+    X_F d clk q dff
+    X_L q l inv wn=10 wp=20
+.ends
+
+.subckt simd8_top a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin mode clk
++ q0 q1 q2 q3 q4 q5 q6 q7 qc4 qc8 s0 s1 s2 s3 s4 s5 s6 s7 c4 c8
+    X_R0 a0 a1 a2 a3 b0 b1 b2 b3 clk ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3
++ ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b inreg4
+    X_R1 a4 a5 a6 a7 b4 b5 b6 b7 clk ra4 ra5 ra6 ra7 rb4 rb5 rb6 rb7
++ ra4b ra5b ra6b ra7b rb4b rb5b rb6b rb7b inreg4
+    X_C0B cin cinb inv wn=10 wp=20
+    X_A0 ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
++ cin cinb clk s0 s1 s2 s3 c4 adder4_dyn
+    X_GT c4 mode ci1 ci1b carry_gate
+    X_A1 ra4 ra5 ra6 ra7 rb4 rb5 rb6 rb7 ra4b ra5b ra6b ra7b rb4b rb5b rb6b rb7b
++ ci1 ci1b clk s4 s5 s6 s7 c8 adder4_dyn
+    X_O0 s0 clk q0 outreg
+    X_O1 s1 clk q1 outreg
+    X_O2 s2 clk q2 outreg
+    X_O3 s3 clk q3 outreg
+    X_O4 s4 clk q4 outreg
+    X_O5 s5 clk q5 outreg
+    X_O6 s6 clk q6 outreg
+    X_O7 s7 clk q7 outreg
+    X_OC4 c4 clk qc4 outreg
+    X_OC8 c8 clk qc8 outreg
+.ends
+
+.subckt base8_top a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin clk
++ q0 q1 q2 q3 q4 q5 q6 q7 qc8 s0 s1 s2 s3 s4 s5 s6 s7 c4 c8
+    X_R0 a0 a1 a2 a3 b0 b1 b2 b3 clk ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3
++ ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b inreg4
+    X_R1 a4 a5 a6 a7 b4 b5 b6 b7 clk ra4 ra5 ra6 ra7 rb4 rb5 rb6 rb7
++ ra4b ra5b ra6b ra7b rb4b rb5b rb6b rb7b inreg4
+    X_C0B cin cinb inv wn=10 wp=20
+    X_A0 ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
++ cin cinb clk s0 s1 s2 s3 c4 adder4_dyn
+    X_C4B c4 c4b inv wn=10 wp=20
+    X_A1 ra4 ra5 ra6 ra7 rb4 rb5 rb6 rb7 ra4b ra5b ra6b ra7b rb4b rb5b rb6b rb7b
++ c4 c4b clk s4 s5 s6 s7 c8 adder4_dyn
+    X_O0 s0 clk q0 outreg
+    X_O1 s1 clk q1 outreg
+    X_O2 s2 clk q2 outreg
+    X_O3 s3 clk q3 outreg
+    X_O4 s4 clk q4 outreg
+    X_O5 s5 clk q5 outreg
+    X_O6 s6 clk q6 outreg
+    X_O7 s7 clk q7 outreg
+    X_OC8 c8 clk qc8 outreg
+.ends

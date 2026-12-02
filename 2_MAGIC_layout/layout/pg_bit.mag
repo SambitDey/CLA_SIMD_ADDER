@@ -1,0 +1,32 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 20 85 25 90
+rect 56 55 61 60
+rect 110 85 115 90
+<< m234contact >>
+rect 11 108 16 113
+rect 29 18 34 23
+rect 92 108 97 113
+rect 101 18 106 23
+<< metal4 >>
+rect 11 108 97 113
+rect 29 18 106 23
+use xor2c xor
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 90 127
+use nor2 nor
+timestamp 1
+transform 1 0 90 0 1 0
+box 0 0 45 127
+<< labels >>
+rlabel metal2 57 57 58 58 0 p
+rlabel metal2 111 87 112 88 0 g
+rlabel metal2 3 78 4 79 0 a
+rlabel metal3 12 109 13 110 0 an
+rlabel metal2 21 87 22 88 0 b
+rlabel metal3 30 19 31 20 0 bn
+<< end >>

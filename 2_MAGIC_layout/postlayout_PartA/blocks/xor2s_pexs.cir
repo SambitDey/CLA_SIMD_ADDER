@@ -1,0 +1,60 @@
+.subckt xor2s_pex a b bn out
+
+M1000 vdd an a_55_77h vdd CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1001 out b a_37_10h gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1002 an a vdd vdd CMOSP w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1003 an a gnd gnd CMOSN w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1004 a_37_77h a vdd vdd CMOSP w=3.6u l=0.18u
++  ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1005 a_64_10h an gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1006 out bn a_37_77h vdd CMOSP w=3.6u l=0.18u
++  ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1007 out bn a_64_10h gnd CMOSN w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1008 a_55_77h b out vdd CMOSP w=3.6u l=0.18u
++  ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1009 a_37_10h a gnd gnd CMOSN w=1.8u l=0.18u
++  ad=0.567p pd=2.43u as=0.972p ps=4.68u
+C0 an bn 0.13457f
+C1 out vdd 0.01592f
+C2 out a_37_10h 0
+C3 bn vdd 0.06582f
+C4 gnd a_64_10h 0
+C5 out a_37_77h 0.00128f
+C6 a b 0.43555f
+C7 b out 0.02333f
+C8 b bn 0.40348f
+C9 an gnd 0.05598f
+C10 a out 0.08819f
+C11 a bn 0.07641f
+C12 gnd a_37_10h 0
+C13 a_55_77h vdd 0.00118f
+C14 an vdd 0.1386f
+C15 out bn 0.15754f
+C16 a a_64_10h 0
+C17 out a_64_10h 0
+C18 a_37_77h vdd 0.00118f
+C19 b gnd 0.00143f
+C20 an b 0.08537f
+C21 b vdd 0.05943f
+C22 a gnd 0.10873f
+C23 an a 0.18266f
+C24 out gnd 0.21016f
+C25 gnd bn 0.00451f
+C26 a vdd 0.08613f
+C27 out a_55_77h 0.00128f
+C28 a a_37_10h 0
+C29 an out 0.01944f
+C30 gnd 0 0.44158f
+C31 out 0 1.81552f
+C32 an 0 1.09405f
+C33 b 0 0.35762f
+C34 bn 0 0.95427f
+C35 a 0 1.4335f
+C36 vdd 0 6.8884f
+.ends

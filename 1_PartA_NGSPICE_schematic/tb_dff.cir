@@ -1,0 +1,57 @@
+tb_dff
+.include TSMC_180nm.txt
+.include gates.cir
+.include dff.cir
+.global vdd gnd
+.param tsu=500p
+.param th=500p
+
+VDD vdd gnd {SUPPLY}
+V_CLK clk gnd pulse(0 {SUPPLY} 5n 20p 20p 4.98n 10n)
+
+V_DR dr gnd pwl(0 0 {15n-tsu-10p} 0 {15n-tsu+10p} {SUPPLY})
+V_DF df gnd pwl(0 {SUPPLY} {15n-tsu-10p} {SUPPLY} {15n-tsu+10p} 0)
+X_F1 dr clk q1 dff
+X_F2 df clk q2 dff
+X_L1 q1 l1 inv
+X_L2 q2 l2 inv
+
+V_HF hf gnd pwl(0 {SUPPLY} {15n+th-10p} {SUPPLY} {15n+th+10p} 0)
+V_HR hr gnd pwl(0 0 {15n+th-10p} 0 {15n+th+10p} {SUPPLY})
+X_F3 hf clk q3 dff
+X_F4 hr clk q4 dff
+X_L3 q3 l3 inv
+X_L4 q4 l4 inv
+
+.control
+    tran 1p 20n
+    meas tran tcq_r TRIG v(clk) VAL=0.9 TD=14n RISE=1 TARG v(q1) VAL=0.9 RISE=1
+    meas tran tcq_f TRIG v(clk) VAL=0.9 TD=14n RISE=1 TARG v(q2) VAL=0.9 FALL=1
+    print tcq_r tcq_f
+    set curplottitle="Sambit Dey 2025112018 Part1 - DFF output"
+    plot v(clk) v(dr)+2 v(q1)+4 v(df)+6 v(q2)+8
+
+    echo "--- setup sweep ---"
+    foreach t 200p 100p 80p 70p 60p 55p 50p 45p 40p 35p
+        alterparam tsu=$t
+        reset
+        tran 1p 20n
+        meas tran tr TRIG v(clk) VAL=0.9 TD=14n RISE=1 TARG v(q1) VAL=0.9 TD=14n RISE=1
+        meas tran tf TRIG v(clk) VAL=0.9 TD=14n RISE=1 TARG v(q2) VAL=0.9 TD=14n FALL=1
+        meas tran q1end FIND v(q1) AT=19n
+        meas tran q2end FIND v(q2) AT=19n
+        echo "SU $t" $&tr $&tf $&q1end $&q2end
+    end
+
+    alterparam tsu=500p
+    echo "--- hold sweep ---"
+    foreach t 100p 60p 50p 45p 40p 35p 30p 25p 20p 0p -20p -30p -40p
+        alterparam th=$t
+        reset
+        tran 1p 20n
+        meas tran q3end FIND v(q3) AT=19n
+        meas tran q4end FIND v(q4) AT=19n
+        echo "HO $t" $&q3end $&q4end
+    end
+.endc
+.end

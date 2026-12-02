@@ -1,0 +1,49 @@
+.include gates.cir
+.include dff.cir
+.include dyn_cells.cir
+.include clkgen2.cir
+.param WD=3
+.param WL=3
+
+.subckt adder4_dyn ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
++ c0 c0b clk s0 s1 s2 s3 c4
+    X_PG0 ra0 ra0b rb0 rb0b p0 g0 pg_bitc
+    X_PG1 ra1 ra1b rb1 rb1b p1 g1 pg_bitc
+    X_PG2 ra2 ra2b rb2 rb2b p2 g2 pg_bitc
+    X_PG3 ra3 ra3b rb3 rb3b p3 g3 pg_bitc
+    X_CG  clk pre_b ev clkgen2 wd={WD} wl={WL}
+    X_GP p0 p1 p2 p3 pre_b ev gp10 gp20 gp30 grp_pd
+    X_CLA p0 p1 p2 p3 g0 g1 g2 g3 c0 gp10 gp20 gp30 pre_b ev c1 c2 c3 c4 n1 n2 n3 carry_byp
+    X_S0 p0 c0 c0b s0 xor2s
+    X_S1 p1 c1 n1 s1 xor2s
+    X_S2 p2 c2 n2 s2 xor2s
+    X_S3 p3 c3 n3 s3 xor2s
+.ends
+
+.subckt cla4_top a0 a1 a2 a3 b0 b1 b2 b3 cin clk q0 q1 q2 q3 q4
++ ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 s0 s1 s2 s3 c4
+    X_FA0 a0  clk ra0 ra0b dff_qb
+    X_FA1 a1  clk ra1 ra1b dff_qb
+    X_FA2 a2  clk ra2 ra2b dff_qb
+    X_FA3 a3  clk ra3 ra3b dff_qb
+    X_FB0 b0  clk rb0 rb0b dff_qb
+    X_FB1 b1  clk rb1 rb1b dff_qb
+    X_FB2 b2  clk rb2 rb2b dff_qb
+    X_FB3 b3  clk rb3 rb3b dff_qb
+    X_C0B cin cinb inv wn=10 wp=20
+
+    X_ADD ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 ra0b ra1b ra2b ra3b rb0b rb1b rb2b rb3b
++ cin cinb clk s0 s1 s2 s3 c4 adder4_dyn
+
+    X_FS0 s0 clk q0 dff
+    X_FS1 s1 clk q1 dff
+    X_FS2 s2 clk q2 dff
+    X_FS3 s3 clk q3 dff
+    X_FC4 c4 clk q4 dff
+
+    X_L0 q0 l0 inv wn=10 wp=20
+    X_L1 q1 l1 inv wn=10 wp=20
+    X_L2 q2 l2 inv wn=10 wp=20
+    X_L3 q3 l3 inv wn=10 wp=20
+    X_L4 q4 l4 inv wn=10 wp=20
+.ends

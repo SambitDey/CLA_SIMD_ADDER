@@ -1,0 +1,64 @@
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+
+.subckt nfet d g s w=10
+    M_N d g s gnd CMOSN W={w*LAMBDA} L={2*LAMBDA}
+    + AS={5*w*LAMBDA*LAMBDA} PS={10*LAMBDA+2*w*LAMBDA}
+    + AD={5*w*LAMBDA*LAMBDA} PD={10*LAMBDA+2*w*LAMBDA}
+.ends
+
+.subckt pfet d g s w=20
+    M_P d g s vdd CMOSP W={w*LAMBDA} L={2*LAMBDA}
+    + AS={5*w*LAMBDA*LAMBDA} PS={10*LAMBDA+2*w*LAMBDA}
+    + AD={5*w*LAMBDA*LAMBDA} PD={10*LAMBDA+2*w*LAMBDA}
+.ends
+
+.subckt inv in out wn=10 wp=20
+    X_P out in vdd pfet w={wp}
+    X_N out in gnd nfet w={wn}
+.ends
+
+.subckt nand2 a b out wn=10 wp=20
+    X_P1 out a vdd pfet w={wp}
+    X_P2 out b vdd pfet w={wp}
+    X_N1 out b n1 nfet w={2*wn}
+    X_N2 n1 a gnd nfet w={2*wn}
+.ends
+
+.subckt nor2 a b out wn=10 wp=20
+    X_P1 n1 a vdd pfet w={2*wp}
+    X_P2 out b n1 pfet w={2*wp}
+    X_N1 out a gnd nfet w={wn}
+    X_N2 out b gnd nfet w={wn}
+.ends
+
+.subckt aoi21 a b c out wn=10 wp=20
+    X_P1 n1 a vdd pfet w={2*wp}
+    X_P2 out b n1 pfet w={2*wp}
+    X_P3 out c n1 pfet w={2*wp}
+    X_N1 out a gnd nfet w={wn}
+    X_N2 out c n2 nfet w={2*wn}
+    X_N3 n2 b gnd nfet w={2*wn}
+.ends
+
+.subckt oai21 a b c out wn=10 wp=20
+    X_P1 out a vdd pfet w={wp}
+    X_P2 n1 b vdd pfet w={2*wp}
+    X_P3 out c n1 pfet w={2*wp}
+    X_N1 n2 a gnd nfet w={2*wn}
+    X_N2 out b n2 nfet w={2*wn}
+    X_N3 out c n2 nfet w={2*wn}
+.ends
+
+.subckt xor2 a b out wn=10 wp=20
+    X_INa a an inv wn={wn} wp={wp}
+    X_INb b bn inv wn={wn} wp={wp}
+    X_P1 n1 a vdd pfet w={2*wp}
+    X_P2 out bn n1 pfet w={2*wp}
+    X_P3 n2 an vdd pfet w={2*wp}
+    X_P4 out b n2 pfet w={2*wp}
+    X_N1 n3 a gnd nfet w={2*wn}
+    X_N2 out b n3 nfet w={2*wn}
+    X_N3 n4 an gnd nfet w={2*wn}
+    X_N4 out bn n4 nfet w={2*wn}
+.ends

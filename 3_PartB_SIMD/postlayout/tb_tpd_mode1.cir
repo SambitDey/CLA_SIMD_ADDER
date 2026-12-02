@@ -1,0 +1,44 @@
+tb_tpd_mode1
+.include TSMC_180nm.txt
+.include simd8_pex.cir
+.param SUPPLY=1.8
+.global vdd gnd
+VDD vdd gnd {SUPPLY}
+V_CK ck0 gnd pulse(0 {SUPPLY} 1.99n 20p 20p 0.98n 2n)
+V_A0 a0 gnd {SUPPLY}
+V_A1 a1 gnd {SUPPLY}
+V_A2 a2 gnd {SUPPLY}
+V_A3 a3 gnd {SUPPLY}
+V_A4 a4 gnd {SUPPLY}
+V_A5 a5 gnd {SUPPLY}
+V_A6 a6 gnd {SUPPLY}
+V_A7 a7 gnd {SUPPLY}
+V_B0 b0 gnd 0
+V_B1 b1 gnd 0
+V_B2 b2 gnd 0
+V_B3 b3 gnd 0
+V_B4 b4 gnd 0
+V_B5 b5 gnd 0
+V_B6 b6 gnd 0
+V_B7 b7 gnd 0
+V_M mode gnd {SUPPLY}
+V_CI cin gnd pwl(0 0 6.875n 0 6.925n {SUPPLY} 8.3n {SUPPLY} 8.35n 0)
+.control
+    tran 1p 9n
+    meas tran s0_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s1_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s2_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s3_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1 TD=6.8n
+    meas tran c4_lh TRIG v(cin) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1 TD=6.8n
+    compose tpd values $&s0_hl $&s1_hl $&s2_hl $&s3_hl $&c4_lh
+    let tpd_max = vecmax(tpd)
+    meas tran cin1_max MAX v(cin1) FROM=6.9n TO=8.2n
+    meas tran s7_min MIN v(s7) FROM=6.9n TO=8.2n
+    meas tran s4_min MIN v(s4) FROM=6.9n TO=8.2n
+    meas tran c8_max MAX v(c8) FROM=6.9n TO=8.2n
+    echo "=== SIMD_MODE=1, A=0xFF B=0x00, cin 0->1: lower-nibble delays (s), upper nibble levels (V) ==="
+    print s0_hl s1_hl s2_hl s3_hl c4_lh tpd_max cin1_max s4_min s7_min c8_max
+    set curplottitle="Sambit Dey 2025112018 Part2 Q3 - post-layout SIMD_MODE=1, A=0xFF B=0x00, cin 0->1"
+    plot v(cla0_clk) v(cin)+2 v(s0)+4 v(s3)+6 v(c4)+8 v(cin1)+10 v(s4)+12 v(s7)+14 v(c8)+16 xlimit 6n 8.8n
+.endc
+.end

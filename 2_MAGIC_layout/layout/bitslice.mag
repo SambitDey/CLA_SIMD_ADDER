@@ -1,0 +1,75 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 119 76 124 81
+rect 344 85 349 90
+rect 380 81 385 86
+rect 389 85 394 90
+<< m234contact >>
+rect 11 99 16 104
+rect 83 18 88 23
+rect 110 45 115 50
+rect 128 99 133 104
+rect 200 54 205 59
+rect 227 36 232 41
+rect 236 45 241 50
+rect 245 18 250 23
+rect 254 36 259 41
+rect 290 45 295 50
+rect 335 54 340 59
+rect 371 45 376 50
+rect 416 45 421 50
+rect 470 45 475 50
+rect 479 99 484 104
+rect 578 45 583 50
+rect 596 45 601 50
+<< metal4 >>
+rect 11 99 484 104
+rect 83 18 250 23
+rect 110 45 241 50
+rect 200 54 340 59
+rect 227 36 259 41
+rect 290 45 376 50
+rect 416 45 475 50
+rect 578 45 601 50
+use dff_qb_o1 fa
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 117 127
+use dff_qb_o1 fb
+timestamp 1
+transform 1 0 117 0 1 0
+box 0 0 117 127
+use pg_bit pg
+timestamp 1
+transform 1 0 234 0 1 0
+box 0 0 135 127
+use xor2s sum
+timestamp 1
+transform 1 0 369 0 1 0
+box 0 0 99 127
+use dff fs
+timestamp 1
+transform 1 0 468 0 1 0
+box 0 0 126 127
+use inv_10_20 ld
+timestamp 1
+transform 1 0 594 0 1 0
+box 0 0 27 127
+<< labels >>
+rlabel metal3 417 46 418 47 0 s
+rlabel metal3 291 46 292 47 0 p
+rlabel metal3 111 46 112 47 0 ra
+rlabel metal3 228 37 229 38 0 rb
+rlabel metal3 579 46 580 47 0 q
+rlabel metal3 84 19 85 20 0 rab
+rlabel metal3 201 55 202 56 0 rbb
+rlabel metal2 345 87 346 88 0 g
+rlabel metal2 3 78 4 79 0 a
+rlabel metal3 12 100 13 101 0 clk
+rlabel metal2 120 78 121 79 0 b
+rlabel metal2 381 83 382 84 0 ci
+rlabel metal2 390 87 391 88 0 cib
+<< end >>

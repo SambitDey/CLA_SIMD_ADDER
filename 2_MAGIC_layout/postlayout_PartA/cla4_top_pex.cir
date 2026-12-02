@@ -1,0 +1,1682 @@
+.subckt cla4_top a0 a1 a2 a3 b0 b1 b2 b3 cin clk q0 q1 q2 q3 q4 ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 s0 s1 s2 s3 c4 ck0
+M1000 vdd bit1_sum_an bit1_sum_a_55_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1001 s1 c1 bit1_sum_a_37_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1002 bit1_sum_an p1 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1003 bit1_sum_an p1 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1004 bit1_sum_a_37_77h p1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1005 bit1_sum_a_64_10h bit1_sum_an gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1006 s1 n1 bit1_sum_a_37_77h vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1007 s1 n1 bit1_sum_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1008 bit1_sum_a_55_77h c1 s1 vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1009 bit1_sum_a_37_10h p1 gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1010 bit1_fs_a_28_77h s1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1011 vdd clk bit1_fs_y vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1012 q1 bit1_fs_qb vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1013 bit1_fs_x clk bit1_fs_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1014 bit1_fs_qb bit1_fs_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1015 vdd bit1_fs_qb q1 vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1016 bit1_fs_a_64_10h bit1_fs_x bit1_fs_y gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1017 bit1_fs_qb bit1_fs_y bit1_fs_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1018 bit1_fs_a_46_77h clk bit1_fs_x vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1019 bit1_fs_x s1 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1020 gnd clk bit1_fs_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1021 q1 bit1_fs_qb gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1022 vdd s1 bit1_fs_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1023 bit1_fs_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1024 gnd bit1_fs_qb q1 gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1025 bit1_pg_nor_a_28_77h bit1_rab vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1026 gnd bit1_rab g1 gnd CMOSN w=0.9u l=0.18u ad=0.2835p pd=1.53u as=0.486p ps=2.88u
+M1027 g1 bit1_rbb bit1_pg_nor_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1028 g1 bit1_rbb gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.2835p ps=1.53u
+M1029 bit1_pg_xor_a_64_77h rb1 p1 vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1030 bit1_pg_xor_a_46_10h ra1 gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1031 vdd bit1_rab bit1_pg_xor_a_64_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1032 p1 rb1 bit1_pg_xor_a_46_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1033 bit1_pg_xor_a_46_77h ra1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1034 bit1_pg_xor_a_73_10h bit1_rab gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1035 p1 bit1_rbb bit1_pg_xor_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1036 p1 bit1_rbb bit1_pg_xor_a_73_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1037 bit1_ld_out q1 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1038 bit1_ld_out q1 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1039 bit1_fa_a_28_77h a1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1040 vdd clk bit1_fa_y vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1041 ra1 bit1_rab vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.944p ps=8.28u
+M1042 bit1_fa_x clk bit1_fa_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1043 bit1_rab bit1_fa_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1044 bit1_fa_a_64_10h bit1_fa_x bit1_fa_y gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1045 bit1_rab bit1_fa_y bit1_fa_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1046 bit1_fa_a_46_77h clk bit1_fa_x vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1047 bit1_fa_x a1 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1048 gnd clk bit1_fa_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1049 ra1 bit1_rab gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1050 vdd a1 bit1_fa_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1051 bit1_fa_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1052 bit1_fb_a_28_77h b1 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0.21548n ps=0.91314m
+M1053 vdd clk bit1_fb_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1054 rb1 bit1_rbb vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1055 bit1_fb_x clk bit1_fb_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1056 bit1_rbb bit1_fb_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1057 bit1_fb_a_64_10h bit1_fb_x bit1_fb_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1058 bit1_rbb bit1_fb_y bit1_fb_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1059 bit1_fb_a_46_77h clk bit1_fb_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1060 bit1_fb_x b1 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=93.61171p ps=0.45162m
+M1061 gnd clk bit1_fb_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1062 rb1 bit1_rbb gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1063 vdd b1 bit1_fb_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1064 bit1_fb_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1065 vdd bit0_sum_an bit0_sum_a_55_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=2.268p ps=8.46u
+M1066 s0 cin bit0_sum_a_37_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=1.134p ps=4.86u
+M1067 bit0_sum_an p0 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1068 bit0_sum_an p0 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1069 bit0_sum_a_37_77h p0 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1070 bit0_sum_a_64_10h bit0_sum_an gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1071 s0 cinb bit0_sum_a_37_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1072 s0 cinb bit0_sum_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1073 bit0_sum_a_55_77h cin s0 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1074 bit0_sum_a_37_10h p0 gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1075 bit0_fs_a_28_77h s0 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1076 vdd clk bit0_fs_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1077 q0 bit0_fs_qb vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1078 bit0_fs_x clk bit0_fs_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1079 bit0_fs_qb bit0_fs_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1080 vdd bit0_fs_qb q0 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1081 bit0_fs_a_64_10h bit0_fs_x bit0_fs_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1082 bit0_fs_qb bit0_fs_y bit0_fs_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1083 bit0_fs_a_46_77h clk bit0_fs_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1084 bit0_fs_x s0 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1085 gnd clk bit0_fs_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1086 q0 bit0_fs_qb gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1087 vdd s0 bit0_fs_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1088 bit0_fs_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1089 gnd bit0_fs_qb q0 gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1090 bit0_pg_nor_a_28_77h bit0_rab vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1091 gnd bit0_rab g0 gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0.972p ps=5.76u
+M1092 g0 bit0_rbb bit0_pg_nor_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1093 g0 bit0_rbb gnd gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0 ps=0
+M1094 bit0_pg_xor_a_64_77h rb0 p0 vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=2.268p ps=8.46u
+M1095 bit0_pg_xor_a_46_10h ra0 gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1096 vdd bit0_rab bit0_pg_xor_a_64_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1097 p0 rb0 bit0_pg_xor_a_46_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=0 ps=0
+M1098 bit0_pg_xor_a_46_77h ra0 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1099 bit0_pg_xor_a_73_10h bit0_rab gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1100 p0 bit0_rbb bit0_pg_xor_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1101 p0 bit0_rbb bit0_pg_xor_a_73_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1102 bit0_ld_out q0 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1103 bit0_ld_out q0 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1104 bit0_fa_a_28_77h a0 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1105 vdd clk bit0_fa_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1106 ra0 bit0_rab vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1107 bit0_fa_x clk bit0_fa_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1108 bit0_rab bit0_fa_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1109 bit0_fa_a_64_10h bit0_fa_x bit0_fa_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1110 bit0_rab bit0_fa_y bit0_fa_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1111 bit0_fa_a_46_77h clk bit0_fa_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1112 bit0_fa_x a0 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1113 gnd clk bit0_fa_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1114 ra0 bit0_rab gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1115 vdd a0 bit0_fa_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1116 bit0_fa_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1117 bit0_fb_a_28_77h b0 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1118 vdd clk bit0_fb_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1119 rb0 bit0_rbb vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1120 bit0_fb_x clk bit0_fb_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1121 bit0_rbb bit0_fb_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1122 bit0_fb_a_64_10h bit0_fb_x bit0_fb_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1123 bit0_rbb bit0_fb_y bit0_fb_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1124 bit0_fb_a_46_77h clk bit0_fb_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1125 bit0_fb_x b0 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1126 gnd clk bit0_fb_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1127 rb0 bit0_rbb gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1128 vdd b0 bit0_fb_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1129 bit0_fb_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1130 vdd bit2_sum_an bit2_sum_a_55_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=2.268p ps=8.46u
+M1131 s2 c2 bit2_sum_a_37_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=1.134p ps=4.86u
+M1132 bit2_sum_an p2 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1133 bit2_sum_an p2 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1134 bit2_sum_a_37_77h p2 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1135 bit2_sum_a_64_10h bit2_sum_an gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1136 s2 n2 bit2_sum_a_37_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1137 s2 n2 bit2_sum_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1138 bit2_sum_a_55_77h c2 s2 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1139 bit2_sum_a_37_10h p2 gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1140 bit2_fs_a_28_77h s2 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1141 vdd clk bit2_fs_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1142 q2 bit2_fs_qb vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1143 bit2_fs_x clk bit2_fs_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1144 bit2_fs_qb bit2_fs_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1145 vdd bit2_fs_qb q2 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1146 bit2_fs_a_64_10h bit2_fs_x bit2_fs_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1147 bit2_fs_qb bit2_fs_y bit2_fs_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1148 bit2_fs_a_46_77h clk bit2_fs_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1149 bit2_fs_x s2 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1150 gnd clk bit2_fs_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1151 q2 bit2_fs_qb gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1152 vdd s2 bit2_fs_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1153 bit2_fs_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1154 gnd bit2_fs_qb q2 gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1155 bit2_pg_nor_a_28_77h bit2_rab vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1156 gnd bit2_rab g2 gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0.972p ps=5.76u
+M1157 g2 bit2_rbb bit2_pg_nor_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1158 g2 bit2_rbb gnd gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0 ps=0
+M1159 bit2_pg_xor_a_64_77h rb2 p2 vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=2.268p ps=8.46u
+M1160 bit2_pg_xor_a_46_10h ra2 gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1161 vdd bit2_rab bit2_pg_xor_a_64_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1162 p2 rb2 bit2_pg_xor_a_46_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=0 ps=0
+M1163 bit2_pg_xor_a_46_77h ra2 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1164 bit2_pg_xor_a_73_10h bit2_rab gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1165 p2 bit2_rbb bit2_pg_xor_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1166 p2 bit2_rbb bit2_pg_xor_a_73_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1167 bit2_ld_out q2 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1168 bit2_ld_out q2 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1169 bit2_fa_a_28_77h a2 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1170 vdd clk bit2_fa_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1171 ra2 bit2_rab vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1172 bit2_fa_x clk bit2_fa_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1173 bit2_rab bit2_fa_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1174 bit2_fa_a_64_10h bit2_fa_x bit2_fa_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1175 bit2_rab bit2_fa_y bit2_fa_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1176 bit2_fa_a_46_77h clk bit2_fa_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1177 bit2_fa_x a2 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1178 gnd clk bit2_fa_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1179 ra2 bit2_rab gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1180 vdd a2 bit2_fa_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1181 bit2_fa_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1182 bit2_fb_a_28_77h b2 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1183 vdd clk bit2_fb_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1184 rb2 bit2_rbb vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1185 bit2_fb_x clk bit2_fb_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1186 bit2_rbb bit2_fb_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1187 bit2_fb_a_64_10h bit2_fb_x bit2_fb_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1188 bit2_rbb bit2_fb_y bit2_fb_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1189 bit2_fb_a_46_77h clk bit2_fb_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1190 bit2_fb_x b2 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1191 gnd clk bit2_fb_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1192 rb2 bit2_rbb gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1193 vdd b2 bit2_fb_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1194 bit2_fb_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1195 vdd bit3_sum_an bit3_sum_a_55_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=2.268p ps=8.46u
+M1196 s3 c3 bit3_sum_a_37_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=1.134p ps=4.86u
+M1197 bit3_sum_an p3 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1198 bit3_sum_an p3 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1199 bit3_sum_a_37_77h p3 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1200 bit3_sum_a_64_10h bit3_sum_an gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1201 s3 n3 bit3_sum_a_37_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1202 s3 n3 bit3_sum_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1203 bit3_sum_a_55_77h c3 s3 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1204 bit3_sum_a_37_10h p3 gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1205 bit3_fs_a_28_77h s3 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1206 vdd clk bit3_fs_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1207 q3 bit3_fs_qb vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1208 bit3_fs_x clk bit3_fs_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1209 bit3_fs_qb bit3_fs_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1210 vdd bit3_fs_qb q3 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1211 bit3_fs_a_64_10h bit3_fs_x bit3_fs_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1212 bit3_fs_qb bit3_fs_y bit3_fs_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1213 bit3_fs_a_46_77h clk bit3_fs_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1214 bit3_fs_x s3 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1215 gnd clk bit3_fs_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1216 q3 bit3_fs_qb gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1217 vdd s3 bit3_fs_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1218 bit3_fs_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1219 gnd bit3_fs_qb q3 gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1220 bit3_pg_nor_a_28_77h bit3_rab vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1221 gnd bit3_rab g3 gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0.972p ps=5.76u
+M1222 g3 bit3_rbb bit3_pg_nor_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1223 g3 bit3_rbb gnd gnd CMOSN w=0.9u l=0.18u ad=0 pd=0 as=0 ps=0
+M1224 bit3_pg_xor_a_64_77h rb3 p3 vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=2.268p ps=8.46u
+M1225 bit3_pg_xor_a_46_10h ra3 gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1226 vdd bit3_rab bit3_pg_xor_a_64_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1227 p3 rb3 bit3_pg_xor_a_46_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=0 ps=0
+M1228 bit3_pg_xor_a_46_77h ra3 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1229 bit3_pg_xor_a_73_10h bit3_rab gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1230 p3 bit3_rbb bit3_pg_xor_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1231 p3 bit3_rbb bit3_pg_xor_a_73_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1232 bit3_ld_out q3 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1233 bit3_ld_out q3 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1234 bit3_fa_a_28_77h a3 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1235 vdd clk bit3_fa_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1236 ra3 bit3_rab vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1237 bit3_fa_x clk bit3_fa_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1238 bit3_rab bit3_fa_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1239 bit3_fa_a_64_10h bit3_fa_x bit3_fa_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1240 bit3_rab bit3_fa_y bit3_fa_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1241 bit3_fa_a_46_77h clk bit3_fa_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1242 bit3_fa_x a3 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1243 gnd clk bit3_fa_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1244 ra3 bit3_rab gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1245 vdd a3 bit3_fa_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1246 bit3_fa_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1247 bit3_fb_a_28_77h b3 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1248 vdd clk bit3_fb_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1249 rb3 bit3_rbb vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1250 bit3_fb_x clk bit3_fb_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1251 bit3_rbb bit3_fb_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1252 bit3_fb_a_64_10h bit3_fb_x bit3_fb_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1253 bit3_rbb bit3_fb_y bit3_fb_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1254 bit3_fb_a_46_77h clk bit3_fb_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1255 bit3_fb_x b3 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1256 gnd clk bit3_fb_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1257 rb3 bit3_rbb gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1258 vdd b3 bit3_fb_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1259 bit3_fb_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1260 crow_fc4_a_28_77h c4 vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1261 vdd clk crow_fc4_y vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=1.944p ps=8.28u
+M1262 q4 crow_fc4_qb vdd vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1263 crow_fc4_x clk crow_fc4_a_28_77h vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1264 crow_fc4_qb crow_fc4_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1265 vdd crow_fc4_qb q4 vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1266 crow_fc4_a_64_10h crow_fc4_x crow_fc4_y gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0.972p ps=4.68u
+M1267 crow_fc4_qb crow_fc4_y crow_fc4_a_82_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=1.134p ps=4.86u
+M1268 crow_fc4_a_46_77h clk crow_fc4_x vdd CMOSP w=3.6u l=0.18u ad=2.268p pd=8.46u as=0 ps=0
+M1269 crow_fc4_x c4 gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1270 gnd clk crow_fc4_a_64_10h gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1271 q4 crow_fc4_qb gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1272 vdd c4 crow_fc4_a_46_77h vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1273 crow_fc4_a_82_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1274 gnd crow_fc4_qb q4 gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1275 crow_gp_y0 p0 crow_gp_yv gnd CMOSN w=1.17u l=0.18u ad=0.3645p pd=1.8u as=0.3888p ps=1.89u
+M1276 crow_gp_yv p0 crow_gp_y0 gnd CMOSN w=1.17u l=0.18u ad=0.6318p pd=3.42u as=0.3645p ps=1.8u
+M1277 crow_gp_y0 pre_b vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1278 crow_gp_yv p0 crow_gp_y0 gnd CMOSN w=1.26u l=0.18u ad=0.3888p pd=1.89u as=0.6804p ps=3.6u
+M1279 vdd crow_gp10 crow_gp_y1 vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.4941p ps=2.43u
+M1280 crow_gp10 crow_gp_y1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1281 crow_gp_y0 p1 crow_gp_y1 gnd CMOSN w=0.9u l=0.18u ad=0.2835p pd=1.53u as=0.486p ps=2.88u
+M1282 crow_gp10 crow_gp_y1 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1283 crow_gp_y1 p1 crow_gp_y0 gnd CMOSN w=0.9u l=0.18u ad=0.2835p pd=1.53u as=0.2835p ps=1.53u
+M1284 crow_gp_y0 p1 crow_gp_y1 gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.2835p ps=1.53u
+M1285 crow_gp_y1 pre_b vdd vdd CMOSP w=1.8u l=0.18u ad=0.4941p pd=2.43u as=0.972p ps=4.68u
+M1286 crow_gp20 crow_gp_y2 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1287 crow_gp_y2 pre_b vdd vdd CMOSP w=1.8u l=0.18u ad=0.4941p pd=2.43u as=0.972p ps=4.68u
+M1288 vdd crow_gp20 crow_gp_y2 vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.4941p ps=2.43u
+M1289 crow_gp_y1 p2 crow_gp_y2 gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1290 crow_gp20 crow_gp_y2 vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1291 crow_gp30 crow_gp_s3_yout gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1292 crow_gp_s3_yout pre_b vdd vdd CMOSP w=1.8u l=0.18u ad=0.4941p pd=2.43u as=0.972p ps=4.68u
+M1293 vdd crow_gp30 crow_gp_s3_yout vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.4941p ps=2.43u
+M1294 crow_gp_y2 p3 crow_gp_s3_yout gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1295 crow_gp30 crow_gp_s3_yout vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1296 crow_gp_yv ev gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1297 gnd ev crow_gp_yv gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1298 crow_gp_yv ev gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1299 n2 g1 crow_cla_vg gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1300 n2 pre_b vdd vdd CMOSP w=2.16u l=0.18u ad=0.5913p pd=2.79u as=1.1664p ps=5.4u
+M1301 c2 n2 vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1302 crow_cla_n0 crow_gp10 n2 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1303 vdd c2 n2 vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.5913p ps=2.79u
+M1304 c2 n2 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1305 n2 crow_gp10 crow_cla_n0 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1306 n1 p1 n2 gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1307 n1 p1 n2 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1308 n2 p1 n1 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1309 crow_cla_vg g0 n1 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1310 n1 p0 crow_cla_n0 gnd CMOSN w=1.44u l=0.18u ad=0.4536p pd=2.07u as=0.4536p ps=2.07u
+M1311 vdd c1 n1 vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.7371p ps=3.33u
+M1312 crow_cla_n0 p0 n1 gnd CMOSN w=1.44u l=0.18u ad=0.7776p pd=3.96u as=0.4536p ps=2.07u
+M1313 n1 g0 crow_cla_vg gnd CMOSN w=1.8u l=0.18u ad=0.5508p pd=2.43u as=0.567p ps=2.43u
+M1314 crow_cla_n0 p0 n1 gnd CMOSN w=1.44u l=0.18u ad=0.4536p pd=2.07u as=0.4536p ps=2.07u
+M1315 c1 n1 vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1316 n1 pre_b vdd vdd CMOSP w=2.7u l=0.18u ad=0.7371p pd=3.33u as=1.458p ps=6.48u
+M1317 c1 n1 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1318 n1 g0 crow_cla_vg gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1319 crow_cla_n0 p0 n1 gnd CMOSN w=1.44u l=0.18u ad=0.4536p pd=2.07u as=0.5508p ps=2.43u
+M1320 n1 p0 crow_cla_n0 gnd CMOSN w=1.44u l=0.18u ad=0.4536p pd=2.07u as=0.4536p ps=2.07u
+M1321 n2 p2 n3 gnd CMOSN w=1.17u l=0.18u ad=0.6318p pd=3.42u as=0.3645p ps=1.8u
+M1322 n3 g2 crow_cla_vg gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1323 n3 pre_b vdd vdd CMOSP w=2.16u l=0.18u ad=0.5913p pd=2.79u as=1.1664p ps=5.4u
+M1324 c3 n3 vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1325 crow_cla_n0 crow_gp20 n3 gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1326 n3 p2 n2 gnd CMOSN w=1.17u l=0.18u ad=0.3645p pd=1.8u as=0.3888p ps=1.89u
+M1327 vdd c3 n3 vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.5913p ps=2.79u
+M1328 c3 n3 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1329 n3 crow_gp20 crow_cla_n0 gnd CMOSN w=1.8u l=0.18u ad=0.5427p pd=2.43u as=0.567p ps=2.43u
+M1330 n2 p2 n3 gnd CMOSN w=1.26u l=0.18u ad=0.3888p pd=1.89u as=0.5427p ps=2.43u
+M1331 crow_cla_bit3_nout g3 crow_cla_vg gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1332 crow_cla_bit3_nout pre_b vdd vdd CMOSP w=2.16u l=0.18u ad=0.5913p pd=2.79u as=1.1664p ps=5.4u
+M1333 c4 crow_cla_bit3_nout vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0.9801p ps=4.23u
+M1334 crow_cla_n0 crow_gp30 crow_cla_bit3_nout gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1335 n3 p3 crow_cla_bit3_nout gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.2835p ps=1.53u
+M1336 vdd c4 crow_cla_bit3_nout vdd CMOSP w=0.27u l=0.18u ad=0.9801p pd=4.23u as=0.5913p ps=2.79u
+M1337 n3 p3 crow_cla_bit3_nout gnd CMOSN w=0.9u l=0.18u ad=0.2835p pd=1.53u as=0.5265p ps=2.43u
+M1338 c4 crow_cla_bit3_nout gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0.486p ps=2.88u
+M1339 crow_cla_bit3_nout crow_gp30 crow_cla_n0 gnd CMOSN w=1.8u l=0.18u ad=0.5265p pd=2.43u as=0.567p ps=2.43u
+M1340 crow_cla_bit3_nout p3 n3 gnd CMOSN w=0.9u l=0.18u ad=0.2835p pd=1.53u as=0.2835p ps=1.53u
+M1341 crow_cla_vg cin crow_cla_n0 gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1342 gnd ev crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1343 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1344 crow_cla_vg ev gnd gnd CMOSN w=1.71u l=0.18u ad=0.5346p pd=2.34u as=0.9234p ps=4.5u
+M1345 crow_cla_vg ev gnd gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1346 crow_cla_vg ev gnd gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1347 crow_cla_vg ev gnd gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1348 crow_cla_vg cin crow_cla_n0 gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1349 gnd ev crow_cla_vg gnd CMOSN w=1.71u l=0.18u ad=0.5346p pd=2.34u as=0.5346p ps=2.34u
+M1350 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5346p ps=2.34u
+M1351 crow_cla_n0 pre_b vdd vdd CMOSP w=1.44u l=0.18u ad=0.7776p pd=3.96u as=0.7776p ps=3.96u
+M1352 gnd ev crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1353 crow_cla_vg cin crow_cla_n0 gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1354 gnd ev crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1355 gnd ev crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1356 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.8748p pd=4.32u as=0.5103p ps=2.25u
+M1357 crow_cla_vg cin crow_cla_n0 gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1358 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.71u l=0.18u ad=0.5346p pd=2.34u as=0.5346p ps=2.34u
+M1359 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1360 crow_cla_vg ev gnd gnd CMOSN w=1.62u l=0.18u ad=0.5346p pd=2.34u as=0.5103p ps=2.25u
+M1361 crow_cla_n0 cin crow_cla_vg gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5103p ps=2.25u
+M1362 crow_cla_vg cin crow_cla_n0 gnd CMOSN w=1.71u l=0.18u ad=0.5346p pd=2.34u as=0.5346p ps=2.34u
+M1363 crow_cla_vg ev gnd gnd CMOSN w=1.62u l=0.18u ad=0.5103p pd=2.25u as=0.5346p ps=2.34u
+M1364 crow_ld4_out q4 vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1365 crow_ld4_out q4 gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1366 cinb cin vdd vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1367 cinb cin gnd gnd CMOSN w=0.9u l=0.18u ad=0.486p pd=2.88u as=0 ps=0
+M1368 ctl_ckgen_yp ctl_ckgen_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.944p ps=8.28u
+M1369 ctl_ckgen_yp ctl_ckgen_y gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.972p ps=4.68u
+M1370 ctl_ckgen_y clk vdd vdd CMOSP w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1371 vdd ctl_ckgen_ckd_b ctl_ckgen_y vdd CMOSP w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1372 ctl_ckgen_nandb_a_28_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1373 ctl_ckgen_y ctl_ckgen_ckd_b ctl_ckgen_nandb_a_28_10h gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1374 pre_b ctl_ckgen_yp vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1375 vdd ctl_ckgen_yp pre_b vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1376 pre_b ctl_ckgen_yp vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1377 pre_b ctl_ckgen_yp gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1378 gnd ctl_ckgen_yp pre_b gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1379 pre_b ctl_ckgen_yp gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1380 ctl_ckgen_y clk vdd vdd CMOSP w=1.8u l=0.18u ad=2.268p pd=9.72u as=0 ps=0
+M1381 vdd ctl_ckgen_ckd_b ctl_ckgen_y vdd CMOSP w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1382 ctl_ckgen_nand_a_28_10h clk gnd gnd CMOSN w=1.8u l=0.18u ad=1.134p pd=4.86u as=0 ps=0
+M1383 ctl_ckgen_y ctl_ckgen_ckd_b ctl_ckgen_nand_a_28_10h gnd CMOSN w=1.8u l=0.18u ad=1.944p pd=9.36u as=0 ps=0
+M1384 ctl_ckgen_ye ctl_ckgen_y vdd vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=0 ps=0
+M1385 ctl_ckgen_ye ctl_ckgen_y gnd gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0 ps=0
+M1386 ev ctl_ckgen_ye vdd vdd CMOSP w=3.6u l=0.18u ad=4.212p pd=16.74u as=0 ps=0
+M1387 vdd ctl_ckgen_ye ev vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1388 ev ctl_ckgen_ye vdd vdd CMOSP w=3.6u l=0.18u ad=0 pd=0 as=0 ps=0
+M1389 ev ctl_ckgen_ye gnd gnd CMOSN w=1.8u l=0.18u ad=2.106p pd=9.54u as=0 ps=0
+M1390 gnd ctl_ckgen_ye ev gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1391 ev ctl_ckgen_ye gnd gnd CMOSN w=1.8u l=0.18u ad=0 pd=0 as=0 ps=0
+M1392 vdd clk ctl_ckgen_dly_d1 vdd CMOSP w=0.54u l=0.18u ad=0.1701p pd=1.17u as=0.2916p ps=2.16u
+M1393 vdd ctl_ckgen_dly_d2 ctl_ckgen_ckd_b vdd CMOSP w=0.54u l=0.18u ad=0.2916p pd=2.16u as=0.2916p ps=2.16u
+M1394 gnd ctl_ckgen_dly_d1 ctl_ckgen_dly_d2 gnd CMOSN w=0.27u l=0.18u ad=0.2268p pd=1.98u as=0.2268p ps=1.98u
+M1395 ctl_ckgen_dly_nc0 ctl_ckgen_dly_d1 vdd vdd CMOSP w=0.54u l=0.18u ad=0.2916p pd=2.16u as=0.1701p ps=1.17u
+M1396 gnd clk ctl_ckgen_dly_d1 gnd CMOSN w=0.27u l=0.18u ad=0.1215p pd=1.08u as=0.2268p ps=1.98u
+M1397 gnd ctl_ckgen_dly_d2 ctl_ckgen_ckd_b gnd CMOSN w=0.27u l=0.18u ad=0.2268p pd=1.98u as=0.2268p ps=1.98u
+M1398 vdd ctl_ckgen_dly_d1 ctl_ckgen_dly_d2 vdd CMOSP w=0.54u l=0.18u ad=0.2916p pd=2.16u as=0.2916p ps=2.16u
+M1399 ctl_ckgen_dly_nc0 ctl_ckgen_dly_d1 gnd gnd CMOSN w=0.27u l=0.18u ad=0.2268p pd=1.98u as=0.1215p ps=1.08u
+M1400 ctl_ckbuf_ckb ck0 vdd vdd CMOSP w=2.7u l=0.18u ad=0.8505p pd=3.33u as=1.458p ps=6.48u
+M1401 ctl_ckbuf_ckb ck0 gnd gnd CMOSN w=1.35u l=0.18u ad=0.4212p pd=1.98u as=0.729p ps=3.78u
+M1402 vdd ck0 ctl_ckbuf_ckb vdd CMOSP w=2.7u l=0.18u ad=1.458p pd=6.48u as=0.8505p ps=3.33u
+M1403 gnd ck0 ctl_ckbuf_ckb gnd CMOSN w=1.35u l=0.18u ad=0.729p pd=3.78u as=0.4212p ps=1.98u
+M1404 clk ctl_ckbuf_ckb vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.944p ps=8.28u
+M1405 vdd ctl_ckbuf_ckb clk vdd CMOSP w=3.6u l=0.18u ad=1.944p pd=8.28u as=1.134p ps=4.23u
+M1406 gnd ctl_ckbuf_ckb clk gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1407 vdd ctl_ckbuf_ckb clk vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1408 clk ctl_ckbuf_ckb gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1409 clk ctl_ckbuf_ckb vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1410 clk ctl_ckbuf_ckb gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.972p ps=4.68u
+M1411 gnd ctl_ckbuf_ckb clk gnd CMOSN w=1.8u l=0.18u ad=0.972p pd=4.68u as=0.567p ps=2.43u
+M1412 vdd ctl_ckbuf_ckb clk vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1413 gnd ctl_ckbuf_ckb clk gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+M1414 clk ctl_ckbuf_ckb vdd vdd CMOSP w=3.6u l=0.18u ad=1.134p pd=4.23u as=1.134p ps=4.23u
+M1415 clk ctl_ckbuf_ckb gnd gnd CMOSN w=1.8u l=0.18u ad=0.567p pd=2.43u as=0.567p ps=2.43u
+C0 clk a3 0.52857f
+C1 gnd bit3_fs_qb 0.1467f
+C2 bit1_rbb p1 0.08881f
+C3 p3 crow_fc4_y 0.00449f
+C4 clk bit0_fb_a_28_77h 0.00628f
+C5 bit0_rbb ra0 0.09951f
+C6 bit1_rbb gnd 0.15806f
+C7 bit1_rbb bit1_rab 0.44769f
+C8 vdd bit3_fa_y 0.45832f
+C9 bit3_rab bit3_pg_xor_a_64_77h 0.00314f
+C10 bit2_rab bit2_fa_y 0.02526f
+C11 vdd bit0_sum_a_55_77h 0.00118f
+C12 gnd bit2_fs_a_64_10h 0
+C13 vdd g1 0.22112f
+C14 clk crow_gp_s3_yout 0.00415f
+C15 crow_gp30 c3 0.01102f
+C16 c4 crow_gp20 0.00433f
+C17 pre_b c1 0.3937f
+C18 gnd g0 0.11833f
+C19 crow_cla_vg crow_gp20 0.15631f
+C20 crow_fc4_a_82_10h crow_fc4_qb 0
+C21 bit2_rbb p2 0.1053f
+C22 clk p3 0.03589f
+C23 gnd ra3 0.14371f
+C24 bit2_sum_a_64_10h s2 0
+C25 clk a0 0.52857f
+C26 bit2_fs_y vdd 0.45832f
+C27 vdd bit3_fb_a_46_77h 0.00118f
+C28 gnd bit3_fb_y 0.00154f
+C29 clk bit1_pg_xor_a_64_77h 0.00315f
+C30 bit1_fa_y a1 0.00313f
+C31 vdd bit0_fa_y 0.45832f
+C32 p3 ctl_ckgen_y 0.1102f
+C33 ctl_ckgen_ckd_b ctl_ckgen_nand_a_28_10h 0
+C34 bit1_rbb c1 0.00394f
+C35 bit1_pg_xor_a_73_10h p1 0
+C36 pre_b n3 0.1603f
+C37 s3 bit3_fs_y 0.00313f
+C38 bit0_fa_a_46_77h p0 0.01468f
+C39 gnd q3 0.25134f
+C40 gnd bit2_rbb 0.15806f
+C41 gnd bit1_pg_xor_a_73_10h 0
+C42 bit2_sum_a_37_10h c2 0
+C43 cinb ctl_ckgen_nandb_a_28_10h 0
+C44 ra3 rb3 0.23531f
+C45 gnd bit0_fa_x 0.10639f
+C46 bit1_fs_x vdd 0.0156f
+C47 clk c3 0.00836f
+C48 c1 g0 0
+C49 n1 bit1_sum_a_64_10h 0
+C50 bit3_fa_y bit3_fa_x 0.05817f
+C51 vdd crow_gp_yv 0.09836f
+C52 gnd bit3_fs_x 0.10647f
+C53 cinb bit0_sum_an 0.13458f
+C54 vdd bit3_sum_an 0.13831f
+C55 bit0_fb_y cin 0.00434f
+C56 ctl_ckgen_dly_nc0 g1 0.00392f
+C57 bit0_rbb rb0 0.4088f
+C58 crow_ld4_out n1 0.01101f
+C59 clk ctl_ckgen_dly_d2 0.00807f
+C60 vdd a2 0.08876f
+C61 vdd crow_gp20 0.2897f
+C62 gnd bit0_fb_y 0.00146f
+C63 bit0_fs_a_64_10h bit0_fs_y 0
+C64 clk bit2_sum_a_55_77h 0
+C65 bit2_fs_y bit2_fs_qb 0.02467f
+C66 crow_cla_n0 n1 0.91326f
+C67 pre_b crow_gp_y2 0.27262f
+C68 p3 ctl_ckgen_ckd_b 0
+C69 vdd bit3_fa_x 0.0156f
+C70 vdd bit0_sum_a_37_77h 0.00118f
+C71 vdd ctl_ckgen_dly_nc0 0.03833f
+C72 n1 p0 0.18135f
+C73 bit1_fa_y bit1_rab 0.02526f
+C74 bit1_fa_y gnd 0.00154f
+C75 n3 bit3_fs_x 0.0044f
+C76 crow_cla_bit3_nout crow_gp30 0.10743f
+C77 bit2_fs_qb vdd 0.27299f
+C78 clk bit1_fb_a_28_77h 0.0063f
+C79 clk bit0_pg_nor_a_28_77h 0.00315f
+C80 ev crow_gp30 0.01024f
+C81 gnd bit3_fb_x 0.10647f
+C82 clk bit3_sum_a_55_77h 0.00315f
+C83 ev c2 0
+C84 bit1_rbb bit1_fb_y 0.02541f
+C85 crow_gp30 crow_fc4_qb 0.00461f
+C86 ra1 b1 0.14906f
+C87 g3 p1 0.16211f
+C88 cin bit0_sum_an 0.08537f
+C89 ra1 bit1_pg_xor_a_46_10h 0
+C90 gnd g3 0.10829f
+C91 gnd bit3_pg_xor_a_46_10h 0
+C92 n2 c2 0.55138f
+C93 pre_b crow_cla_n0 0.22037f
+C94 crow_fc4_qb crow_fc4_y 0.02467f
+C95 ctl_ckgen_dly_d2 ctl_ckgen_ckd_b 0.04559f
+C96 clk bit0_fa_a_28_77h 0.00316f
+C97 bit1_sum_a_37_10h s1 0
+C98 bit3_fb_a_28_77h bit3_fb_x 0.00128f
+C99 gnd ctl_ckgen_nandb_a_28_10h 0
+C100 vdd bit0_rbb 0.37847f
+C101 vdd bit2_fb_a_28_77h 0.00118f
+C102 clk ev 0.01063f
+C103 pre_b crow_gp_y0 0.2095f
+C104 clk bit1_pg_nor_a_28_77h 0
+C105 gnd bit0_sum_an 0.05598f
+C106 pre_b p0 0.39392f
+C107 a3 bit3_fa_y 0.00313f
+C108 clk ctl_ckbuf_ckb 0.41702f
+C109 clk crow_fc4_qb 0.0029f
+C110 ra3 bit3_rab 0.35985f
+C111 g2 pre_b 0.31228f
+C112 clk n2 0.00405f
+C113 p3 c4 0.03634f
+C114 bit3_fb_y bit3_rab 0.00463f
+C115 gnd bit3_pg_xor_a_73_10h 0
+C116 vdd ctl_ckgen_ye 0.34109f
+C117 clk bit3_sum_a_37_77h 0.00315f
+C118 g3 c1 0.04058f
+C119 crow_cla_vg p3 0.04921f
+C120 ra2 bit2_fb_y 0.00406f
+C121 bit2_pg_xor_a_46_77h vdd 0.00118f
+C122 crow_cla_n0 g0 0.05962f
+C123 vdd ctl_ckgen_yp 0.34109f
+C124 bit0_fb_a_82_10h cin 0
+C125 gnd s3 0.24854f
+C126 bit0_fb_y bit0_fb_x 0.05817f
+C127 bit0_fb_y bit0_fb_a_64_10h 0
+C128 ra1 gnd 0.14371f
+C129 s2 bit2_sum_a_37_10h 0
+C130 ra1 bit1_rab 0.35985f
+C131 bit1_rbb rb1 0.4088f
+C132 pre_b crow_fc4_a_46_77h 0
+C133 bit1_fs_a_64_10h bit1_fs_y 0
+C134 bit1_fs_a_46_77h bit1_fs_x 0.00128f
+C135 p0 g0 0.62703f
+C136 bit2_rab vdd 0.38825f
+C137 bit1_fa_y bit1_fa_x 0.05817f
+C138 c4 c3 0.01102f
+C139 g3 n3 0.01736f
+C140 bit1_fa_a_28_77h vdd 0.00118f
+C141 bit0_fs_qb bit0_fs_a_82_10h 0
+C142 bit2_rbb bit2_pg_xor_a_46_10h 0.00316f
+C143 bit1_pg_xor_a_64_77h g1 0.00316f
+C144 gnd bit0_fb_a_82_10h 0
+C145 bit0_fs_x bit0_fs_y 0.05817f
+C146 bit1_fs_a_46_77h vdd 0.00118f
+C147 crow_cla_vg c3 0.00578f
+C148 gnd bit3_ld_out 0.05439f
+C149 g2 bit2_pg_nor_a_28_77h 0.00143f
+C150 bit2_sum_a_55_77h s2 0.00128f
+C151 vdd bit2_fb_a_46_77h 0.00118f
+C152 p1 bit1_sum_an 0.18266f
+C153 vdd a3 0.08876f
+C154 bit2_fs_a_28_77h vdd 0.00118f
+C155 bit0_fb_a_28_77h vdd 0.00118f
+C156 gnd bit1_sum_an 0.05606f
+C157 gnd crow_fc4_a_82_10h 0
+C158 clk bit3_fs_y 0.09074f
+C159 crow_fc4_x crow_gp10 0
+C160 a0 bit0_fa_y 0.00313f
+C161 crow_gp30 cinb 0.01024f
+C162 bit0_fa_x p0 0.00448f
+C163 crow_fc4_x crow_fc4_a_28_77h 0.00128f
+C164 vdd crow_gp_s3_yout 0.28388f
+C165 gnd ra2 0.14371f
+C166 g2 bit2_rbb 0.25989f
+C167 bit2_fs_a_46_77h bit2_fs_x 0.00128f
+C168 cinb c2 0.01129f
+C169 ra3 bit3_rbb 0.09951f
+C170 bit2_rbb bit2_fb_a_82_10h 0.01618f
+C171 bit3_fb_y bit3_rbb 0.02541f
+C172 gnd b3 0.03837f
+C173 vdd p3 0.26143f
+C174 p3 bit3_sum_an 0.18266f
+C175 vdd a0 0.08876f
+C176 gnd bit0_ld_out 0.05439f
+C177 clk bit2_pg_xor_a_64_77h 0.00315f
+C178 crow_gp30 crow_gp10 0.00397f
+C179 n3 bit3_fs_a_46_77h 0.00316f
+C180 s3 n3 0.16684f
+C181 vdd bit1_pg_xor_a_64_77h 0.00118f
+C182 bit0_pg_xor_a_73_10h cin 0.00188f
+C183 gnd bit2_fs_x 0.10647f
+C184 c1 bit1_sum_an 0.08537f
+C185 crow_gp20 crow_gp_s3_yout 0.00735f
+C186 cin bit2_fa_a_82_10h 0
+C187 p3 crow_gp20 0.185f
+C188 a3 bit3_fa_x 0.0966f
+C189 bit2_sum_an n2 0.13457f
+C190 clk cinb 0.09815f
+C191 clk ctl_ckgen_dly_d1 0.27083f
+C192 crow_gp10 crow_fc4_y 0.00423f
+C193 bit0_fb_y p0 0.00451f
+C194 bit3_fb_x bit3_rab 0.00462f
+C195 vdd c3 0.34497f
+C196 bit1_fa_a_46_77h clk 0.00316f
+C197 c3 bit3_sum_an 0.08607f
+C198 bit0_fs_x clk 0.2803f
+C199 bit0_pg_xor_a_73_10h gnd 0
+C200 ra2 bit2_fb_x 0.0042f
+C201 bit2_rbb rb2 0.4088f
+C202 cinb ctl_ckgen_y 0.0254f
+C203 bit0_fa_x bit0_fa_a_46_77h 0.00128f
+C204 crow_fc4_x p2 0.00131f
+C205 bit0_rab cin 0.18656f
+C206 gnd bit2_fa_a_82_10h 0
+C207 clk crow_gp10 0.03266f
+C208 clk bit0_fb_a_46_77h 0.00835f
+C209 pre_b n1 0.18371f
+C210 g3 bit3_rab 0.05377f
+C211 crow_gp_y1 crow_gp10 0.10606f
+C212 clk a1 0.52857f
+C213 bit1_fb_a_28_77h g1 0
+C214 vdd ctl_ckgen_dly_d2 0.05851f
+C215 bit1_fs_qb gnd 0.1467f
+C216 s2 n2 0.16132f
+C217 crow_fc4_x p1 0.00152f
+C218 bit0_pg_xor_a_46_77h p0 0.00443f
+C219 gnd bit0_fs_y 0.00146f
+C220 crow_cla_bit3_nout c4 0.09908f
+C221 bit2_sum_a_55_77h vdd 0.00118f
+C222 gnd crow_fc4_x 0.10647f
+C223 gnd bit0_rab 0.1624f
+C224 crow_gp30 p2 0.00378f
+C225 ev c4 0.01063f
+C226 crow_cla_n0 g3 0.01043f
+C227 crow_cla_vg crow_cla_bit3_nout 0.2438f
+C228 bit3_fs_a_28_77h vdd 0.00118f
+C229 clk b1 0.53614f
+C230 clk bit2_fb_y 0.10335f
+C231 ev crow_cla_vg 0.26007f
+C232 p2 c2 0.62319f
+C233 n1 g0 0.10055f
+C234 ra1 bit1_fb_y 0.00406f
+C235 c4 crow_fc4_qb 0.0051f
+C236 p2 crow_fc4_y 0.00451f
+C237 clk bit3_pg_xor_a_46_77h 0.00315f
+C238 s0 bit0_sum_an 0.13113f
+C239 crow_gp30 p1 0.01412f
+C240 bit2_rab bit2_pg_xor_a_46_77h 0.00314f
+C241 crow_gp30 q4 0.02909f
+C242 gnd q2 0.25134f
+C243 ev g1 0.01384f
+C244 crow_cla_vg n2 0.27984f
+C245 gnd crow_gp30 0.09126f
+C246 bit3_sum_a_64_10h p3 0
+C247 n1 bit1_sum_a_37_77h 0.00314f
+C248 vdd bit1_fb_a_28_77h 0.00118f
+C249 bit1_pg_nor_a_28_77h g1 0.00144f
+C250 p1 c2 0.03195f
+C251 vdd bit0_pg_nor_a_28_77h 0.00118f
+C252 ctl_ckgen_ckd_b cinb 0.01174f
+C253 ctl_ckgen_dly_d2 ctl_ckgen_dly_nc0 0.13278f
+C254 crow_fc4_x c1 0.00853f
+C255 p1 crow_fc4_y 0.09443f
+C256 gnd c2 0.10322f
+C257 vdd bit3_sum_a_55_77h 0.00118f
+C258 clk p2 0.06286f
+C259 bit0_sum_an p0 0.18266f
+C260 p2 crow_gp_y1 0.02626f
+C261 clk cin 0.0377f
+C262 gnd crow_fc4_y 0.00154f
+C263 g3 bit3_pg_nor_a_28_77h 0.00161f
+C264 n2 g1 0.00278f
+C265 bit2_sum_an cinb 0
+C266 gnd bit0_fs_qb 0.14654f
+C267 g3 bit3_rbb 0.25975f
+C268 bit3_rbb bit3_pg_xor_a_46_10h 0.00316f
+C269 bit3_sum_a_64_10h c3 0.00314f
+C270 clk p1 0.03452f
+C271 crow_gp30 c1 0.00985f
+C272 p1 crow_gp_y1 0.09731f
+C273 vdd bit0_fa_a_28_77h 0.00118f
+C274 clk gnd 0.89221f
+C275 vdd crow_cla_bit3_nout 0.45112f
+C276 clk bit1_rab 0.11072f
+C277 cin bit2_fa_y 0
+C278 pre_b g0 0.36156f
+C279 gnd crow_gp_y1 0.00245f
+C280 ev crow_gp_yv 0.14447f
+C281 vdd ev 0.82237f
+C282 p1 ctl_ckgen_y 0.0232f
+C283 vdd bit1_pg_nor_a_28_77h 0.00118f
+C284 c1 crow_fc4_y 0.00419f
+C285 gnd ctl_ckgen_y 0.09064f
+C286 s2 cinb 0.03479f
+C287 b3 bit3_rab 0.00395f
+C288 ra1 rb1 0.23531f
+C289 bit3_pg_xor_a_73_10h bit3_rbb 0.00316f
+C290 q1 bit1_fs_qb 0.05492f
+C291 vdd ctl_ckbuf_ckb 0.53433f
+C292 vdd crow_fc4_qb 0.27299f
+C293 clk rb3 0.00783f
+C294 ra2 b2 0.14905f
+C295 crow_gp30 n3 0.02184f
+C296 vdd n2 0.56232f
+C297 gnd bit2_fa_y 0.00154f
+C298 clk bit3_fb_a_28_77h 0.00629f
+C299 vdd bit3_sum_a_37_77h 0.00118f
+C300 ra2 bit2_pg_xor_a_46_10h 0
+C301 bit0_fs_x bit0_fs_a_28_77h 0.00128f
+C302 ev crow_gp20 0.01024f
+C303 gnd bit2_ld_out 0.05439f
+C304 clk bit1_fb_a_46_77h 0.02187f
+C305 clk c1 0.04572f
+C306 clk bit2_fb_x 0.30138f
+C307 crow_gp20 crow_fc4_qb 0.00452f
+C308 bit0_fb_x bit0_rab 0.00452f
+C309 cin ra0 0.00756f
+C310 bit0_fb_a_64_10h bit0_rab 0.00315f
+C311 ra1 bit1_fb_x 0.00397f
+C312 c4 cinb 0.01102f
+C313 crow_gp20 n2 0.00413f
+C314 p3 crow_gp_s3_yout 0.0528f
+C315 c1 ctl_ckgen_y 0.01063f
+C316 gnd bit3_fa_a_82_10h 0
+C317 q3 bit3_fs_qb 0.05492f
+C318 s3 bit3_sum_a_37_10h 0
+C319 crow_cla_vg cinb 0.01102f
+C320 bit1_rbb bit1_pg_xor_a_73_10h 0.00316f
+C321 vdd bit0_fs_a_46_77h 0.00118f
+C322 clk n3 0.07909f
+C323 bit3_fb_y ra3 0.00406f
+C324 bit2_sum_an p2 0.18266f
+C325 cinb bit0_sum_a_55_77h 0.00521f
+C326 bit2_rbb g0 0.02162f
+C327 gnd ra0 0.14363f
+C328 cinb g1 0.01063f
+C329 c4 crow_gp10 0.00443f
+C330 vdd bit3_fs_y 0.45832f
+C331 ctl_ckgen_dly_d1 g1 0.01132f
+C332 b0 cin 0.00404f
+C333 g2 bit2_fs_x 0.00389f
+C334 crow_cla_vg crow_gp10 0.17824f
+C335 gnd ctl_ckgen_ckd_b 0.0714f
+C336 g3 n1 0.01102f
+C337 p3 c3 0.60545f
+C338 bit2_rab bit2_fb_a_64_10h 0.00316f
+C339 gnd bit2_sum_an 0.05606f
+C340 bit0_pg_xor_a_73_10h p0 0
+C341 bit1_fa_x clk 0.28482f
+C342 g1 crow_gp10 0.04359f
+C343 c3 bit3_fs_a_64_10h 0.00314f
+C344 clk bit2_fa_a_46_77h 0
+C345 gnd b0 0.03829f
+C346 bit2_pg_xor_a_64_77h vdd 0.00118f
+C347 ra2 rb2 0.23531f
+C348 s2 p2 0.08856f
+C349 s0 bit0_fs_y 0.00313f
+C350 crow_ld4_out crow_gp30 0
+C351 rb0 cin 0.03775f
+C352 clk bit2_sum_a_37_77h 0.00316f
+C353 clk bit0_fb_x 0.29045f
+C354 bit1_fs_a_82_10h bit1_fs_qb 0
+C355 vdd cinb 0.27091f
+C356 vdd ctl_ckgen_dly_d1 0.0786f
+C357 bit1_fs_y gnd 0.00154f
+C358 clk crow_gp_y2 0.07955f
+C359 bit1_fa_a_46_77h vdd 0.00118f
+C360 g1 b1 0.00377f
+C361 crow_gp_y2 crow_gp_y1 0.3198f
+C362 gnd bit2_fa_x 0.10647f
+C363 gnd s2 0.24854f
+C364 bit0_rab p0 0.19865f
+C365 bit0_fs_x vdd 0.0156f
+C366 bit1_pg_xor_a_46_77h p1 0.00128f
+C367 bit0_fa_a_82_10h cin 0
+C368 s3 n1 0.08248f
+C369 gnd rb0 0.10677f
+C370 ev ctl_ckgen_ye 0.17455f
+C371 clk bit1_fb_y 0.10326f
+C372 c4 p2 0.00432f
+C373 p1 s1 0.08858f
+C374 bit1_rab bit1_pg_xor_a_46_77h 0.00314f
+C375 crow_cla_n0 crow_gp30 0.02331f
+C376 pre_b g3 0.29466f
+C377 gnd s1 0.24854f
+C378 cinb crow_gp20 0.01063f
+C379 crow_cla_vg p2 0.07059f
+C380 vdd crow_gp10 0.30866f
+C381 bit0_fb_a_46_77h vdd 0.00118f
+C382 cin crow_cla_vg 0.22701f
+C383 vdd a1 0.0886f
+C384 crow_cla_n0 c2 0.00387f
+C385 vdd crow_fc4_a_28_77h 0.00118f
+C386 clk bit3_rab 0.11072f
+C387 gnd bit0_fa_a_82_10h 0
+C388 c4 p1 0.0153f
+C389 p2 g1 0.01354f
+C390 g3 bit3_fs_qb 0.00481f
+C391 c4 q4 0.00812f
+C392 cin g1 0.00767f
+C393 crow_cla_vg p1 0.05276f
+C394 gnd c4 0.13546f
+C395 crow_fc4_x crow_fc4_a_46_77h 0.00128f
+C396 gnd bit1_fb_a_64_10h 0
+C397 bit1_rab bit1_fb_a_64_10h 0.00316f
+C398 n1 bit1_sum_an 0.13609f
+C399 crow_gp20 crow_gp10 0.15051f
+C400 bit3_fb_x ra3 0.00397f
+C401 cinb bit0_sum_a_37_77h 0.00314f
+C402 clk b2 0.54569f
+C403 ctl_ckgen_dly_nc0 cinb 0
+C404 gnd crow_cla_vg 1.05973f
+C405 ctl_ckgen_dly_d1 ctl_ckgen_dly_nc0 0.01167f
+C406 bit3_fb_y bit3_fb_x 0.05817f
+C407 clk s0 0.53579f
+C408 vdd b1 0.08766f
+C409 g2 c2 0.00346f
+C410 vdd bit2_fb_y 0.45832f
+C411 clk crow_cla_n0 0.01321f
+C412 gnd bit3_fa_y 0.00154f
+C413 c1 s1 0.02449f
+C414 p1 g1 0.50774f
+C415 bit0_fb_x ra0 0.00424f
+C416 cin bit0_fa_y 0
+C417 vdd bit3_pg_xor_a_46_77h 0.00118f
+C418 gnd g1 0.13895f
+C419 bit1_rab g1 0.07129f
+C420 bit2_sum_a_64_10h cinb 0
+C421 ra3 bit3_pg_xor_a_46_10h 0
+C422 crow_gp_y1 crow_gp_y0 0.56562f
+C423 clk p0 0.35348f
+C424 p3 crow_cla_bit3_nout 0.13423f
+C425 c4 c1 0.01361f
+C426 clk g2 0.01471f
+C427 bit2_fs_y gnd 0.00154f
+C428 ev p3 0.01024f
+C429 clk rb1 0.00783f
+C430 vdd p2 0.25935f
+C431 cin crow_gp_yv 0.06179f
+C432 g3 q3 0.01307f
+C433 crow_cla_vg c1 0.0034f
+C434 bit3_fa_a_82_10h bit3_rab 0.01669f
+C435 vdd cin 0.26492f
+C436 gnd bit0_fa_y 0.00146f
+C437 vdd bit2_fs_a_46_77h 0.00118f
+C438 b0 bit0_fb_x 0.0966f
+C439 bit3_fb_a_28_77h g1 0
+C440 p3 crow_fc4_qb 0.00196f
+C441 g3 bit3_fs_x 0.00378f
+C442 clk bit3_pg_nor_a_28_77h 0
+C443 ra1 bit1_rbb 0.09951f
+C444 bit1_fb_a_46_77h g1 0
+C445 bit1_fs_x gnd 0.10647f
+C446 p0 bit2_fa_y 0.00791f
+C447 g1 c1 0.04496f
+C448 p1 crow_gp_yv 0.05266f
+C449 clk bit3_rbb 0.01546f
+C450 bit2_fa_a_64_10h bit2_fa_y 0
+C451 bit2_fa_a_46_77h bit2_fa_x 0.00128f
+C452 c4 n3 0.01412f
+C453 vdd p1 0.25895f
+C454 bit0_pg_xor_a_64_77h p0 0.00443f
+C455 crow_gp20 p2 0.04614f
+C456 gnd crow_gp_yv 0.31602f
+C457 vdd q4 0.50805f
+C458 gnd vdd 0.00631f
+C459 crow_cla_vg n3 0.2597f
+C460 bit1_rab vdd 0.38923f
+C461 clk bit1_fb_x 0.29949f
+C462 gnd bit3_sum_an 0.05606f
+C463 bit2_sum_a_37_77h s2 0.00128f
+C464 clk bit3_fa_a_46_77h 0.00316f
+C465 clk rb2 0.00782f
+C466 ctl_ckgen_ye cinb 0.01488f
+C467 clk bit0_fa_a_46_77h 0
+C468 ctl_ckgen_nand_a_28_10h cinb 0
+C469 crow_gp20 p1 0.01373f
+C470 c3 n2 0.0031f
+C471 gnd a2 0.03837f
+C472 q4 crow_gp20 0.00728f
+C473 cinb ctl_ckgen_yp 0.01355f
+C474 clk bit3_pg_xor_a_64_77h 0.00315f
+C475 vdd rb3 0.28255f
+C476 gnd crow_gp20 0.09142f
+C477 bit2_rab bit2_pg_xor_a_64_77h 0.00314f
+C478 bit0_pg_xor_a_46_10h ra0 0
+C479 vdd bit3_fb_a_28_77h 0.00118f
+C480 n1 bit1_sum_a_55_77h 0.00314f
+C481 q0 bit0_ld_out 0.00394f
+C482 vdd bit1_fb_a_46_77h 0.00118f
+C483 p0 ra0 0.00773f
+C484 bit3_fs_a_46_77h bit3_fs_x 0.00128f
+C485 s3 bit3_fs_x 0.0966f
+C486 vdd c1 0.39995f
+C487 bit1_sum_a_64_10h s1 0
+C488 bit2_sum_a_37_10h n2 0.01045f
+C489 q3 bit3_ld_out 0.00394f
+C490 vdd bit2_fb_x 0.0156f
+C491 bit2_sum_a_64_10h p2 0
+C492 bit3_fs_y bit3_fs_a_64_10h 0
+C493 gnd bit3_fa_x 0.10647f
+C494 gnd ctl_ckgen_dly_nc0 0.02621f
+C495 crow_gp30 n1 0.01024f
+C496 b3 ra3 0.14906f
+C497 crow_gp20 c1 0.00946f
+C498 b0 p0 0.00441f
+C499 b3 bit3_fb_y 0.00313f
+C500 g2 bit2_sum_an 0.00353f
+C501 n1 c2 0.0031f
+C502 vdd n3 0.62411f
+C503 gnd bit2_fs_qb 0.1467f
+C504 bit1_fb_a_64_10h bit1_fb_y 0
+C505 c3 bit3_fs_y 0.00443f
+C506 n3 bit3_sum_an 0.13512f
+C507 bit2_fs_qb bit2_fs_a_82_10h 0
+C508 gnd bit2_sum_a_64_10h 0
+C509 gnd bit3_fb_a_64_10h 0
+C510 ra2 bit2_rbb 0.09951f
+C511 crow_ld4_out c4 0
+C512 bit0_rbb cin 0.08721f
+C513 pre_b crow_fc4_x 0.11005f
+C514 p3 cinb 0.02165f
+C515 n3 crow_gp20 0.10743f
+C516 bit1_fb_y g1 0.00461f
+C517 p0 bit2_fa_x 0.01299f
+C518 clk n1 0.0574f
+C519 bit1_fa_x vdd 0.0156f
+C520 crow_gp_s3_yout crow_gp10 0.00727f
+C521 vdd bit2_fa_a_46_77h 0.00118f
+C522 g2 s2 0.04797f
+C523 gnd bit3_sum_a_64_10h 0
+C524 bit2_rab bit2_fb_y 0.00463f
+C525 rb0 p0 0.02416f
+C526 q1 vdd 0.50568f
+C527 bit3_fa_y bit3_rab 0.02526f
+C528 gnd bit0_rbb 0.15789f
+C529 p3 crow_gp10 0.01393f
+C530 bit2_pg_xor_a_46_77h p2 0.00131f
+C531 g1 bit3_rab 0.01063f
+C532 pre_b crow_gp30 0.43955f
+C533 crow_fc4_y crow_fc4_a_64_10h 0
+C534 bit2_sum_a_37_77h vdd 0.00118f
+C535 bit0_fb_x vdd 0.0156f
+C536 p3 crow_fc4_a_28_77h 0.00315f
+C537 crow_cla_n0 crow_cla_vg 1.78569f
+C538 bit0_rab g0 0.08455f
+C539 pre_b c2 0.05543f
+C540 vdd crow_gp_y2 0.35357f
+C541 s0 bit0_sum_a_55_77h 0.00128f
+C542 g3 bit3_fs_a_46_77h 0
+C543 c3 bit3_fs_a_82_10h 0.00314f
+C544 gnd ctl_ckgen_ye 0.18839f
+C545 bit2_rab p2 0.19115f
+C546 ctl_ckgen_yp p1 0
+C547 g3 s3 0.00832f
+C548 bit2_rab cin 0.07483f
+C549 ev n2 0.06187f
+C550 gnd ctl_ckgen_nand_a_28_10h 0
+C551 crow_cla_n0 g1 0.05594f
+C552 crow_cla_vg p0 0.1381f
+C553 vdd bit1_fb_y 0.45824f
+C554 gnd ctl_ckgen_yp 0.18839f
+C555 ctl_ckgen_dly_d2 cinb 0.0086f
+C556 g2 crow_cla_vg 0.02245f
+C557 ctl_ckgen_dly_d1 ctl_ckgen_dly_d2 0.06666f
+C558 vdd crow_ld4_out 0.13527f
+C559 q0 bit0_fs_qb 0.05492f
+C560 g1 crow_gp_y0 0.00542f
+C561 clk pre_b 0.11938f
+C562 crow_gp20 crow_gp_y2 0.10779f
+C563 p3 bit3_pg_xor_a_46_77h 0.00135f
+C564 bit2_fb_a_28_77h bit2_fb_x 0.00128f
+C565 g3 bit3_ld_out 0.00609f
+C566 p0 g1 0.01639f
+C567 pre_b crow_gp_y1 0.38007f
+C568 bit2_sum_a_55_77h cinb 0.02102f
+C569 vdd bit3_rab 0.38946f
+C570 gnd bit2_rab 0.16259f
+C571 rb1 g1 0.00792f
+C572 crow_gp_s3_yout p2 0.00468f
+C573 pre_b ctl_ckgen_y 0.15027f
+C574 b3 bit3_fb_x 0.0966f
+C575 clk bit3_fs_qb 0.0029f
+C576 vdd b2 0.08782f
+C577 p3 p2 0.23471f
+C578 crow_ld4_out crow_gp20 0
+C579 gnd a3 0.03837f
+C580 vdd s0 0.10456f
+C581 bit0_fa_y p0 0.00451f
+C582 ctl_ckgen_yp c1 0.00336f
+C583 clk bit1_rbb 0.01546f
+C584 vdd crow_cla_n0 0.3784f
+C585 vdd bit1_ld_out 0.13527f
+C586 crow_gp_s3_yout p1 0.00772f
+C587 clk bit2_fa_a_28_77h 0.00316f
+C588 clk g0 0.02805f
+C589 gnd bit0_sum_a_37_10h 0
+C590 bit1_sum_a_37_10h p1 0
+C591 gnd crow_gp_s3_yout 0.00206f
+C592 clk bit2_pg_nor_a_28_77h 0.00316f
+C593 crow_gp_yv crow_gp_y0 0.62476f
+C594 bit0_fb_y bit0_rab 0.00453f
+C595 bit1_fb_x g1 0.06805f
+C596 p3 p1 0.05289f
+C597 vdd crow_gp_y0 0.20498f
+C598 gnd bit1_sum_a_37_10h 0
+C599 p3 q4 0.00769f
+C600 p0 crow_gp_yv 0.11275f
+C601 clk ra3 0.03007f
+C602 gnd p3 0.27199f
+C603 vdd p0 0.30855f
+C604 bit2_rab bit2_fb_x 0.00462f
+C605 clk bit1_sum_a_37_77h 0.00316f
+C606 c3 p2 0.03195f
+C607 clk bit3_fb_y 0.10326f
+C608 g2 vdd 0.12203f
+C609 gnd a0 0.03829f
+C610 bit1_pg_xor_a_64_77h p1 0.00128f
+C611 crow_cla_n0 crow_gp20 0.02793f
+C612 rb1 vdd 0.28247f
+C613 gnd bit3_fs_a_64_10h 0
+C614 bit2_fb_y bit2_fb_a_64_10h 0
+C615 bit2_fb_x bit2_fb_a_46_77h 0.00128f
+C616 bit1_rab bit1_pg_xor_a_64_77h 0.00314f
+C617 p0 a2 0.00347f
+C618 clk bit2_rbb 0.01543f
+C619 p3 rb3 0.01701f
+C620 clk bit0_fa_x 0.28482f
+C621 vdd bit3_pg_nor_a_28_77h 0.00118f
+C622 s0 bit0_sum_a_37_77h 0.00128f
+C623 vdd bit3_rbb 0.37847f
+C624 bit2_sum_a_37_10h p2 0
+C625 bit0_rab bit0_pg_xor_a_46_77h 0.00314f
+C626 g2 crow_gp20 0.04316f
+C627 bit3_fb_a_64_10h bit3_rab 0.00316f
+C628 clk bit3_fs_x 0.2803f
+C629 gnd c3 0.11707f
+C630 ev cinb 0.02162f
+C631 vdd crow_fc4_a_46_77h 0.00118f
+C632 p3 c1 0.03073f
+C633 n1 s1 0.24489f
+C634 vdd bit1_fb_x 0.0156f
+C635 gnd bit1_fa_a_64_10h 0
+C636 ctl_ckbuf_ckb cinb 0.02054f
+C637 cinb crow_fc4_qb 0
+C638 vdd bit3_fa_a_46_77h 0.00118f
+C639 cinb n2 0.1151f
+C640 rb2 vdd 0.28255f
+C641 vdd bit0_fa_a_46_77h 0.00118f
+C642 ev crow_gp10 0.01086f
+C643 gnd bit2_sum_a_37_10h 0
+C644 bit1_fa_a_28_77h bit1_fa_x 0.00128f
+C645 gnd ctl_ckgen_dly_d2 0.0617f
+C646 vdd bit3_pg_xor_a_64_77h 0.00118f
+C647 c4 n1 0.01063f
+C648 clk bit0_fb_y 0.09525f
+C649 p3 n3 0.24225f
+C650 crow_cla_vg n1 0.69721f
+C651 bit1_fs_a_64_10h gnd 0
+C652 crow_fc4_qb crow_gp10 0.07611f
+C653 gnd bit2_fb_a_64_10h 0
+C654 n2 crow_gp10 0.10836f
+C655 g2 bit2_sum_a_64_10h 0
+C656 n1 g1 0.01588f
+C657 crow_gp30 g3 0.05437f
+C658 bit0_fb_a_28_77h bit0_fb_x 0.00128f
+C659 bit1_fa_y clk 0.09535f
+C660 bit3_fa_a_64_10h bit3_fa_y 0
+C661 bit3_fa_a_46_77h bit3_fa_x 0.00128f
+C662 n3 c3 0.51872f
+C663 bit0_fs_x bit0_fs_a_46_77h 0.00128f
+C664 clk bit0_pg_xor_a_46_77h 0.00314f
+C665 bit0_pg_xor_a_46_10h bit0_rbb 0.00315f
+C666 c4 crow_fc4_a_64_10h 0.00315f
+C667 clk bit3_fb_x 0.29144f
+C668 bit0_rbb p0 0.10159f
+C669 vdd ck0 0.09034f
+C670 pre_b c4 0.05777f
+C671 crow_gp_s3_yout crow_gp_y2 0.31599f
+C672 bit2_fa_a_28_77h bit2_fa_x 0.00128f
+C673 ev p2 0.18649f
+C674 cin ev 0.79386f
+C675 pre_b crow_cla_vg 1.44026f
+C676 p3 crow_gp_y2 0.04477f
+C677 clk g3 0.00935f
+C678 bit0_fb_a_82_10h bit0_rab 0
+C679 bit2_rab b2 0.00395f
+C680 bit0_fa_y bit0_fa_a_64_10h 0
+C681 vdd n1 0.79115f
+C682 p2 crow_fc4_qb 0.00196f
+C683 cin ctl_ckbuf_ckb 0.00884f
+C684 n1 bit3_sum_an 0
+C685 bit0_fb_y ra0 0.00415f
+C686 clk ctl_ckgen_nandb_a_28_10h 0
+C687 p2 n2 0.23991f
+C688 ev p1 0.01043f
+C689 gnd crow_cla_bit3_nout 0.00249f
+C690 pre_b g1 0.51948f
+C691 gnd bit0_fs_a_64_10h 0
+C692 bit3_fs_a_28_77h n3 0.00315f
+C693 clk bit3_fa_a_28_77h 0.00316f
+C694 ev q4 0
+C695 ctl_ckgen_dly_d1 cinb 0.00409f
+C696 p3 crow_ld4_out 0
+C697 gnd ev 0.64467f
+C698 clk bit0_sum_an 0
+C699 bit1_sum_a_37_77h s1 0.00128f
+C700 ctl_ckgen_nandb_a_28_10h ctl_ckgen_y 0.01601f
+C701 crow_gp20 n1 0.01024f
+C702 q4 crow_fc4_qb 0.055f
+C703 p3 bit3_rab 0.19882f
+C704 p1 n2 0.13602f
+C705 gnd ctl_ckbuf_ckb 0.29067f
+C706 crow_cla_vg g0 0.04165f
+C707 gnd crow_fc4_qb 0.1467f
+C708 gnd bit0_sum_a_64_10h 0
+C709 g2 bit2_rab 0.05502f
+C710 b0 bit0_fb_y 0.00313f
+C711 gnd n2 0.08705f
+C712 s0 bit0_sum_a_37_10h 0
+C713 bit2_rab bit2_fb_a_82_10h 0
+C714 bit1_rbb g1 0.27115f
+C715 cinb crow_gp10 0
+C716 bit0_fb_a_28_77h p0 0.00315f
+C717 g1 g0 0.01511f
+C718 n3 bit3_sum_a_55_77h 0.00314f
+C719 clk s3 0.53575f
+C720 crow_cla_n0 p3 0.0529f
+C721 clk ra1 0.03007f
+C722 ev c1 0.00665f
+C723 pre_b crow_gp_yv 0.12005f
+C724 vdd pre_b 1.24716f
+C725 ra3 g1 0.01063f
+C726 bit1_pg_nor_a_28_77h c1 0.02097f
+C727 p0 bit0_sum_a_37_10h 0
+C728 bit2_fs_y bit2_fs_a_64_10h 0
+C729 crow_fc4_a_28_77h crow_gp10 0
+C730 a0 p0 0
+C731 q0 vdd 0.50568f
+C732 crow_cla_bit3_nout n3 0.36754f
+C733 vdd bit3_fs_qb 0.27299f
+C734 clk bit1_sum_an 0
+C735 rb2 bit2_rab 0.45232f
+C736 crow_cla_n0 c3 0.011f
+C737 pre_b crow_gp20 0.43574f
+C738 bit1_rbb vdd 0.37823f
+C739 gnd bit3_fs_y 0.00154f
+C740 bit2_pg_xor_a_64_77h p2 0.00446f
+C741 gnd bit0_fs_a_82_10h 0
+C742 p3 bit3_pg_nor_a_28_77h 0
+C743 clk ra2 0.0528f
+C744 vdd bit2_fa_a_28_77h 0.00118f
+C745 vdd g0 0.18092f
+C746 p3 bit3_rbb 0.09278f
+C747 vdd bit2_pg_nor_a_28_77h 0.00118f
+C748 n3 n2 0.43449f
+C749 p2 bit2_pg_xor_a_73_10h 0
+C750 bit3_sum_a_64_10h n1 0
+C751 clk b3 0.53623f
+C752 bit3_sum_a_37_77h n3 0.00314f
+C753 cinb p2 0.02464f
+C754 p3 crow_fc4_a_46_77h 0
+C755 vdd ra3 0.28682f
+C756 bit0_fa_y bit0_fa_x 0.05817f
+C757 cin cinb 0.41256f
+C758 vdd bit1_sum_a_37_77h 0.00118f
+C759 vdd bit3_fb_y 0.45832f
+C760 gnd bit1_fb_a_82_10h 0
+C761 bit1_rab bit1_fb_a_82_10h 0
+C762 clk bit2_fs_x 0.2803f
+C763 p3 bit3_sum_a_37_10h 0
+C764 cinb p1 0.01084f
+C765 vdd q3 0.50568f
+C766 bit2_rbb vdd 0.37847f
+C767 q4 cinb 0.05015f
+C768 p2 crow_gp10 0.19509f
+C769 p3 bit3_pg_xor_a_64_77h 0.00449f
+C770 gnd bit2_pg_xor_a_73_10h 0
+C771 vdd bit0_fa_x 0.0156f
+C772 g2 bit2_sum_a_37_10h 0
+C773 gnd cinb 0.1158f
+C774 gnd ctl_ckgen_dly_d1 0.02839f
+C775 crow_gp30 crow_fc4_x 0.00946f
+C776 crow_fc4_a_28_77h p2 0.00314f
+C777 vdd bit3_fs_x 0.0156f
+C778 bit0_fs_x gnd 0.10639f
+C779 gnd bit3_fs_a_82_10h 0
+C780 p1 crow_gp10 0.06153f
+C781 n3 bit3_fs_y 0.00139f
+C782 c3 bit3_sum_a_37_10h 0.00314f
+C783 crow_fc4_x crow_fc4_y 0.05817f
+C784 bit0_fs_y bit0_fs_qb 0.02467f
+C785 gnd crow_gp10 0.09142f
+C786 crow_fc4_a_28_77h p1 0.00315f
+C787 bit1_fs_qb clk 0.0029f
+C788 gnd a1 0.03837f
+C789 c4 g3 0.01102f
+C790 ev crow_ld4_out 0.13719f
+C791 bit3_fb_x g1 0.11005f
+C792 crow_cla_vg g3 0.01429f
+C793 bit0_fb_y vdd 0.45832f
+C794 cinb c1 0.01024f
+C795 clk bit0_fs_y 0.09074f
+C796 clk crow_fc4_x 0.2803f
+C797 clk bit0_rab 0.09961f
+C798 p0 bit0_pg_nor_a_28_77h 0.00315f
+C799 crow_gp30 crow_fc4_y 0
+C800 bit1_fs_a_28_77h bit1_fs_x 0.00128f
+C801 clk bit1_sum_a_55_77h 0.00316f
+C802 bit3_fb_y bit3_fb_a_64_10h 0
+C803 bit3_fb_x bit3_fb_a_46_77h 0.00128f
+C804 bit1_pg_xor_a_46_10h p1 0
+C805 gnd b1 0.03837f
+C806 bit1_rab b1 0.00395f
+C807 gnd bit2_fb_y 0.00154f
+C808 gnd bit1_pg_xor_a_46_10h 0
+C809 bit1_fs_a_28_77h vdd 0.00118f
+C810 crow_cla_n0 crow_cla_bit3_nout 0.44282f
+C811 c1 crow_gp10 0.00985f
+C812 pre_b ctl_ckgen_yp 0.17376f
+C813 crow_cla_n0 ev 0.02434f
+C814 bit0_rbb g0 0.27342f
+C815 p3 n1 0.01122f
+C816 clk crow_gp30 0.00791f
+C817 bit1_fa_y vdd 0.45824f
+C818 vdd bit0_pg_xor_a_46_77h 0.00118f
+C819 bit0_rab bit0_pg_xor_a_64_77h 0.00314f
+C820 s0 bit0_sum_a_64_10h 0
+C821 vdd bit3_fb_x 0.0156f
+C822 clk c2 0.00472f
+C823 bit1_fb_a_28_77h bit1_fb_x 0.00128f
+C824 p2 p1 0.19791f
+C825 q4 p2 0.00818f
+C826 ev p0 0.01764f
+C827 cin p1 0.01544f
+C828 crow_cla_n0 n2 0.45931f
+C829 clk crow_fc4_y 0.09074f
+C830 gnd p2 0.25899f
+C831 clk bit0_fs_qb 0.0029f
+C832 gnd cin 0.09479f
+C833 bit1_sum_an s1 0.13098f
+C834 c3 n1 0.01102f
+C835 bit2_ld_out q2 0.00394f
+C836 bit0_sum_a_64_10h p0 0
+C837 vdd g3 0.19868f
+C838 bit2_fb_y bit2_fb_x 0.05817f
+C839 bit1_fa_x bit1_fa_a_46_77h 0.00128f
+C840 g3 bit3_sum_an 0.00417f
+C841 g2 n2 0.03662f
+C842 gnd p1 0.26844f
+C843 ra1 g1 0.01459f
+C844 bit1_rab p1 0.1866f
+C845 gnd q4 0.25287f
+C846 clk crow_gp_y1 0.02059f
+C847 c4 crow_fc4_a_82_10h 0.00315f
+C848 bit0_rab ra0 0.35966f
+C849 bit1_rab gnd 0.16259f
+C850 pre_b crow_gp_s3_yout 0.25806f
+C851 s2 bit2_fs_x 0.0966f
+C852 vdd bit3_fa_a_28_77h 0.00118f
+C853 bit2_rab g0 0.02844f
+C854 gnd bit2_fs_a_82_10h 0
+C855 vdd bit0_sum_an 0.13831f
+C856 pre_b p3 0.29411f
+C857 gnd bit3_fb_a_82_10h 0
+C858 bit1_fa_x a1 0.0966f
+C859 p2 c1 0.02208f
+C860 clk ctl_ckgen_y 0.10051f
+C861 gnd rb3 0.10685f
+C862 clk bit2_fa_y 0.09535f
+C863 bit0_fb_x bit0_fb_a_46_77h 0.00128f
+C864 b0 bit0_rab 0.00386f
+C865 bit0_fb_y bit0_rbb 0.02541f
+C866 clk bit0_pg_xor_a_64_77h 0.00314f
+C867 p1 c1 1.12945f
+C868 crow_gp_y2 crow_gp10 0.01077f
+C869 vdd bit3_fs_a_46_77h 0.00118f
+C870 vdd s3 0.10456f
+C871 bit1_fs_y bit1_fs_qb 0.02467f
+C872 n3 p2 0.13504f
+C873 bit2_rbb bit2_rab 0.44759f
+C874 gnd c1 0.11192f
+C875 bit1_rab c1 0
+C876 s3 bit3_sum_an 0.13098f
+C877 pre_b c3 0.04762f
+C878 ra1 vdd 0.28674f
+C879 gnd bit2_fb_x 0.10647f
+C880 b3 g1 0.0033f
+C881 bit3_fa_a_28_77h bit3_fa_x 0.00128f
+C882 vdd bit3_ld_out 0.13527f
+C883 s0 cinb 0.16391f
+C884 c3 bit3_fs_qb 0.00524f
+C885 bit2_sum_an c2 0.08624f
+C886 rb0 bit0_rab 0.45213f
+C887 crow_cla_n0 cinb 0.02602f
+C888 gnd n3 0.05981f
+C889 clk ra0 0.02074f
+C890 vdd bit1_sum_an 0.13823f
+C891 bit0_fs_x s0 0.0966f
+C892 bit2_fs_y bit2_fs_x 0.05817f
+C893 clk ctl_ckgen_ckd_b 0.70165f
+C894 bit1_fb_y b1 0.00313f
+C895 s1 bit1_sum_a_55_77h 0.00128f
+C896 bit0_fa_a_82_10h bit0_rab 0.01669f
+C897 cinb p0 0.07696f
+C898 ra2 vdd 0.28682f
+C899 a0 bit0_fa_x 0.0966f
+C900 crow_cla_n0 crow_gp10 0.02331f
+C901 bit0_fb_x cin 0.00434f
+C902 g2 cinb 0.01092f
+C903 clk bit2_sum_an 0
+C904 ctl_ckgen_ckd_b ctl_ckgen_y 0.14996f
+C905 c4 crow_fc4_x 0.10115f
+C906 vdd b3 0.08782f
+C907 bit0_fb_a_64_10h cin 0.00188f
+C908 clk b0 0.53277f
+C909 bit1_fa_x gnd 0.10647f
+C910 ctl_ckbuf_ckb ck0 0.05251f
+C911 s2 c2 0.0497f
+C912 vdd bit0_ld_out 0.13527f
+C913 crow_gp_y2 p2 0.05384f
+C914 q1 gnd 0.25134f
+C915 ev n1 0.33251f
+C916 vdd bit2_fs_x 0.0156f
+C917 bit0_fb_a_46_77h p0 0.00315f
+C918 bit3_rab bit3_pg_xor_a_46_77h 0.00314f
+C919 c3 q3 0.05505f
+C920 b2 bit2_fb_y 0.00313f
+C921 gnd bit0_fb_x 0.10639f
+C922 gnd bit0_fb_a_64_10h 0
+C923 bit1_fs_y clk 0.09074f
+C924 crow_gp_y2 p1 0.01102f
+C925 n1 n2 0.55624f
+C926 c3 bit3_fs_x 0.00443f
+C927 crow_ld4_out p2 0
+C928 c4 crow_gp30 0.17389f
+C929 clk bit2_fa_x 0.28482f
+C930 gnd crow_gp_y2 0.00247f
+C931 crow_cla_vg crow_gp30 0.17417f
+C932 clk s2 0.53589f
+C933 bit1_sum_a_64_10h p1 0
+C934 clk rb0 0.00763f
+C935 gnd bit1_sum_a_64_10h 0
+C936 clk bit1_pg_xor_a_46_77h 0.00315f
+C937 gnd bit1_fb_y 0.00154f
+C938 crow_cla_vg c2 0.01359f
+C939 c4 crow_fc4_y 0.00455f
+C940 bit3_sum_a_64_10h s3 0
+C941 bit1_rab bit1_fb_y 0.00463f
+C942 bit0_rab bit0_fa_y 0.02526f
+C943 clk s1 0.53586f
+C944 crow_fc4_a_46_77h crow_gp10 0
+C945 crow_ld4_out q4 0.00394f
+C946 gnd crow_ld4_out 0.05439f
+C947 bit2_pg_xor_a_46_10h p2 0
+C948 bit1_fs_qb vdd 0.27283f
+C949 pre_b crow_cla_bit3_nout 0.04026f
+C950 cin s0 0.02449f
+C951 bit2_fa_y bit2_fa_x 0.05817f
+C952 bit0_pg_nor_a_28_77h g0 0.00143f
+C953 crow_cla_n0 p2 0.07156f
+C954 crow_cla_n0 cin 0.58705f
+C955 pre_b ev 0.07529f
+C956 gnd bit3_rab 0.16259f
+C957 clk c4 0.54332f
+C958 vdd bit0_fs_y 0.45832f
+C959 bit0_fb_a_82_10h bit0_rbb 0.01618f
+C960 vdd crow_fc4_x 0.0156f
+C961 vdd bit0_rab 0.38825f
+C962 clk crow_cla_vg 0.09399f
+C963 bit3_fb_a_82_10h bit3_rab 0
+C964 bit0_pg_xor_a_46_10h cin 0.00188f
+C965 bit3_fs_a_28_77h bit3_fs_x 0.00128f
+C966 b0 ra0 0.14907f
+C967 gnd b2 0.03837f
+C968 vdd bit1_sum_a_55_77h 0.00118f
+C969 cin crow_gp_y0 0.07326f
+C970 p2 p0 0
+C971 gnd bit2_pg_xor_a_46_10h 0
+C972 gnd s0 0.24845f
+C973 crow_cla_n0 p1 0.05417f
+C974 pre_b n2 0.18012f
+C975 cin p0 0.51433f
+C976 clk bit3_fa_y 0.09535f
+C977 g2 p2 0.55319f
+C978 bit1_fb_x b1 0.0966f
+C979 rb3 bit3_rab 0.45232f
+C980 bit1_rab bit1_fa_a_82_10h 0.01669f
+C981 gnd bit1_fa_a_82_10h 0
+C982 gnd crow_cla_n0 0.08689f
+C983 clk bit0_sum_a_55_77h 0.00315f
+C984 gnd bit1_ld_out 0.05439f
+C985 p3 g3 0.59219f
+C986 clk g1 0.76846f
+C987 crow_gp20 crow_fc4_x 0
+C988 g1 crow_gp_y1 0.08294f
+C989 p1 crow_gp_y0 0.12113f
+C990 p3 bit3_pg_xor_a_46_10h 0
+C991 vdd q2 0.50568f
+C992 vdd crow_gp30 0.28968f
+C993 bit0_pg_xor_a_46_10h gnd 0
+C994 ev g0 0.01403f
+C995 c1 bit3_rab 0
+C996 gnd crow_gp_y0 0
+C997 bit1_fa_y bit1_fa_a_64_10h 0
+C998 p3 ctl_ckgen_nandb_a_28_10h 0
+C999 ck0 cinb 0.15156f
+C1000 bit2_fs_y clk 0.09074f
+C1001 gnd p0 0.27336f
+C1002 gnd bit2_fa_a_64_10h 0
+C1003 rb1 p1 0.01643f
+C1004 clk bit3_fb_a_46_77h 0.02239f
+C1005 vdd c2 0.30202f
+C1006 bit1_fs_a_82_10h gnd 0
+C1007 rb0 ra0 0.23521f
+C1008 g2 gnd 0.12982f
+C1009 rb1 gnd 0.10685f
+C1010 crow_fc4_a_46_77h p2 0
+C1011 gnd bit2_fb_a_82_10h 0
+C1012 clk bit0_fa_y 0.09525f
+C1013 rb1 bit1_rab 0.45232f
+C1014 vdd crow_fc4_y 0.45832f
+C1015 vdd bit0_fs_qb 0.27299f
+C1016 b2 bit2_fb_x 0.0966f
+C1017 cinb n1 0.03212f
+C1018 p1 bit3_pg_nor_a_28_77h 0
+C1019 g3 c3 0.01498f
+C1020 crow_gp30 crow_gp20 0.20022f
+C1021 crow_cla_n0 c1 0.11386f
+C1022 p3 bit3_pg_xor_a_73_10h 0
+C1023 bit0_fa_a_28_77h bit0_fa_x 0.00128f
+C1024 bit1_fs_x clk 0.2803f
+C1025 bit2_sum_an s2 0.1311f
+C1026 bit3_rbb p1 0
+C1027 rb2 p2 0.0172f
+C1028 crow_fc4_a_46_77h p1 0
+C1029 gnd bit3_rbb 0.15806f
+C1030 clk vdd 3.31976f
+C1031 crow_gp20 crow_fc4_y 0.01121f
+C1032 vdd crow_gp_y1 0.36608f
+C1033 clk bit3_sum_an 0
+C1034 bit0_pg_xor_a_73_10h bit0_rbb 0.00315f
+C1035 p3 s3 0.08858f
+C1036 n1 crow_gp10 0.01082f
+C1037 bit3_rbb bit3_fb_a_82_10h 0.01618f
+C1038 gnd bit1_fb_x 0.10647f
+C1039 bit1_rab bit1_fb_x 0.00462f
+C1040 ra2 bit2_rab 0.35985f
+C1041 crow_cla_n0 n3 0.58638f
+C1042 bit3_fs_y bit3_fs_qb 0.02467f
+C1043 vdd ctl_ckgen_y 0.65579f
+C1044 gnd bit3_sum_a_37_10h 0
+C1045 clk a2 0.52857f
+C1046 gnd rb2 0.10685f
+C1047 bit3_rbb rb3 0.4088f
+C1048 bit2_fs_qb q2 0.05492f
+C1049 clk crow_gp20 0.00806f
+C1050 vdd bit2_fa_y 0.45832f
+C1051 c1 bit3_pg_nor_a_28_77h 0.02102f
+C1052 bit3_fs_a_28_77h g3 0
+C1053 vdd bit2_ld_out 0.13527f
+C1054 bit1_fs_y s1 0.00313f
+C1055 vdd bit0_pg_xor_a_64_77h 0.00118f
+C1056 bit3_rbb c1 0.00339f
+C1057 s3 c3 0.03367f
+C1058 bit0_rbb bit0_rab 0.44731f
+C1059 pre_b cinb 0.02235f
+C1060 g2 n3 0.00255f
+C1061 crow_fc4_a_46_77h c1 0.02102f
+C1062 bit1_fb_x bit1_fb_a_46_77h 0.00128f
+C1063 bit2_sum_a_64_10h c2 0.00315f
+C1064 a2 bit2_fa_y 0.00313f
+C1065 bit1_rbb bit1_fb_a_82_10h 0.01618f
+C1066 clk bit3_fa_x 0.28482f
+C1067 bit2_fs_a_28_77h bit2_fs_x 0.00128f
+C1068 clk bit0_sum_a_37_77h 0.00315f
+C1069 clk ctl_ckgen_dly_nc0 0.09166f
+C1070 q1 bit1_ld_out 0.00394f
+C1071 cin ck0 0.00451f
+C1072 pre_b crow_gp10 0.46104f
+C1073 bit2_rab bit2_fa_a_82_10h 0.01669f
+C1074 clk bit2_fs_qb 0.0029f
+C1075 bit2_fa_a_46_77h p0 0.02102f
+C1076 g3 bit3_sum_a_55_77h 0
+C1077 n1 p2 0.13068f
+C1078 pre_b crow_fc4_a_28_77h 0
+C1079 vdd ra0 0.28682f
+C1080 bit2_pg_xor_a_73_10h g0 0
+C1081 bit3_fs_y bit3_fs_x 0.05817f
+C1082 bit3_fs_qb bit3_fs_a_82_10h 0
+C1083 bit0_fb_x p0 0.00442f
+C1084 gnd ck0 0.04264f
+C1085 vdd ctl_ckgen_ckd_b 0.2446f
+C1086 bit1_pg_xor_a_46_77h g1 0.00316f
+C1087 n1 p1 0.23589f
+C1088 crow_cla_bit3_nout g3 0.00255f
+C1089 q4 n1 0.01905f
+C1090 bit2_sum_an vdd 0.13831f
+C1091 gnd n1 0.13831f
+C1092 bit2_fs_y s2 0.00313f
+C1093 b0 vdd 0.08782f
+C1094 bit2_rbb bit2_pg_xor_a_73_10h 0.00316f
+C1095 clk bit0_rbb 0.01517f
+C1096 clk bit2_fb_a_28_77h 0.00316f
+C1097 bit1_fs_y bit1_fs_x 0.05817f
+C1098 gnd bit3_fa_a_64_10h 0
+C1099 s3 bit3_sum_a_55_77h 0.00128f
+C1100 g3 bit3_sum_a_37_77h 0
+C1101 gnd bit0_fa_a_64_10h 0
+C1102 bit1_rbb bit1_pg_xor_a_46_10h 0.00316f
+C1103 bit1_fs_y vdd 0.45824f
+C1104 crow_cla_vg g1 0.25831f
+C1105 pre_b p2 0.3121f
+C1106 vdd bit2_fa_x 0.0156f
+C1107 p3 crow_fc4_x 0.00131f
+C1108 pre_b cin 1.26727f
+C1109 vdd s2 0.10456f
+C1110 bit1_fs_x s1 0.0966f
+C1111 p1 crow_fc4_a_64_10h 0
+C1112 clk ctl_ckgen_nand_a_28_10h 0
+C1113 clk bit2_pg_xor_a_46_77h 0.00315f
+C1114 vdd bit0_fs_a_28_77h 0.00118f
+C1115 vdd rb0 0.28255f
+C1116 n1 c1 0.55461f
+C1117 vdd bit1_pg_xor_a_46_77h 0.00118f
+C1118 gnd crow_fc4_a_64_10h 0
+C1119 s0 p0 0.08858f
+C1120 vdd s1 0.1044f
+C1121 bit1_fb_y bit1_fb_x 0.05817f
+C1122 ctl_ckgen_ye ctl_ckgen_y 0.00638f
+C1123 crow_cla_n0 p0 0.52017f
+C1124 pre_b p1 0.5729f
+C1125 a2 bit2_fa_x 0.0966f
+C1126 ctl_ckgen_nand_a_28_10h ctl_ckgen_y 0.01601f
+C1127 crow_gp30 crow_gp_s3_yout 0.09916f
+C1128 ctl_ckgen_yp ctl_ckgen_y 0.01513f
+C1129 bit3_rbb bit3_rab 0.44769f
+C1130 g2 crow_cla_n0 0.00653f
+C1131 gnd pre_b 0.35365f
+C1132 clk bit2_rab 0.11099f
+C1133 bit1_fa_a_28_77h clk 0.00316f
+C1134 p3 crow_gp30 0.05568f
+C1135 bit0_pg_xor_a_46_10h p0 0
+C1136 g1 bit3_fb_a_46_77h 0
+C1137 p0 crow_gp_y0 0.09005f
+C1138 p2 g0 0.10709f
+C1139 n3 n1 0.01104f
+C1140 vdd c4 0.33883f
+C1141 bit2_rbb bit2_fb_y 0.02541f
+C1142 cin g0 0.03774f
+C1143 bit2_pg_nor_a_28_77h p2 0.00316f
+C1144 g3 bit3_fs_y 0.00425f
+C1145 clk bit2_fb_a_46_77h 0.02193f
+C1146 vdd crow_cla_vg 0.2052f
+C1147 s3 bit3_sum_a_37_77h 0.00128f
+C1148 q0 gnd 0.25134f
+C1149 ctl_ckbuf_ckb 0 3.18875f
+C1150 ck0 0 1.28851f
+C1151 ctl_ckgen_ckd_b 0 3.08761f
+C1152 ctl_ckgen_dly_nc0 0 0.31145f
+C1153 ctl_ckgen_dly_d2 0 0.62851f
+C1154 ctl_ckgen_dly_d1 0 0.95503f
+C1155 ctl_ckgen_ye 0 2.05914f
+C1156 ctl_ckgen_y 0 4.36971f
+C1157 ctl_ckgen_yp 0 2.03304f
+C1158 crow_ld4_out 0 1.12632f
+C1159 crow_cla_vg 0 4.49177f
+C1160 ev 0 5.09532f
+C1161 cin 0 3.83396f
+C1162 crow_cla_n0 0 1.42699f
+C1163 pre_b 0 6.3932f
+C1164 p3 0 3.99403f
+C1165 g3 0 1.85775f
+C1166 crow_gp30 0 1.11958f
+C1167 c4 0 2.36462f
+C1168 crow_cla_bit3_nout 0 0.39349f
+C1169 p2 0 3.7614f
+C1170 crow_gp20 0 1.34385f
+C1171 c3 0 1.32098f
+C1172 n3 0 2.23596f
+C1173 p0 0 4.56018f
+C1174 c1 0 1.86111f
+C1175 n1 0 2.33794f
+C1176 p1 0 4.0152f
+C1177 g1 0 1.9214f
+C1178 crow_gp10 0 1.22164f
+C1179 c2 0 1.27844f
+C1180 n2 0 1.94784f
+C1181 crow_gp_yv 0 1.71171f
+C1182 crow_gp_s3_yout 0 0.48434f
+C1183 crow_gp_y2 0 0.97452f
+C1184 crow_gp_y1 0 1.01903f
+C1185 crow_gp_y0 0 1.04905f
+C1186 q4 0 2.30427f
+C1187 crow_fc4_x 0 1.39311f
+C1188 crow_fc4_qb 0 1.59554f
+C1189 crow_fc4_y 0 1.35984f
+C1190 bit3_fb_x 0 1.39311f
+C1191 bit3_fb_y 0 1.35984f
+C1192 b3 0 0.75527f
+C1193 bit3_fa_x 0 1.39311f
+C1194 bit3_fa_y 0 1.35984f
+C1195 a3 0 1.22058f
+C1196 bit3_ld_out 0 1.12632f
+C1197 bit3_rab 0 2.86093f
+C1198 rb3 0 1.04425f
+C1199 bit3_rbb 0 3.11503f
+C1200 ra3 0 1.29305f
+C1201 q3 0 1.6927f
+C1202 bit3_fs_x 0 1.39311f
+C1203 bit3_fs_qb 0 1.59554f
+C1204 bit3_fs_y 0 1.35984f
+C1205 s3 0 2.74853f
+C1206 bit3_sum_an 0 1.09405f
+C1207 bit2_fb_x 0 1.39311f
+C1208 bit2_fb_y 0 1.35984f
+C1209 b2 0 0.75527f
+C1210 bit2_fa_x 0 1.39311f
+C1211 bit2_fa_y 0 1.35984f
+C1212 a2 0 1.22058f
+C1213 bit2_ld_out 0 1.12632f
+C1214 bit2_rab 0 2.86093f
+C1215 rb2 0 1.04425f
+C1216 bit2_rbb 0 3.11503f
+C1217 ra2 0 1.29305f
+C1218 gnd 0 15.7139f
+C1219 g2 0 1.7659f
+C1220 vdd 0 0.26339p
+C1221 q2 0 1.79147f
+C1222 bit2_fs_x 0 1.39311f
+C1223 bit2_fs_qb 0 1.59554f
+C1224 bit2_fs_y 0 1.35984f
+C1225 s2 0 2.74853f
+C1226 bit2_sum_an 0 1.09405f
+C1227 bit0_fb_x 0 1.39311f
+C1228 bit0_fb_y 0 1.35984f
+C1229 b0 0 0.75527f
+C1230 bit0_fa_x 0 1.39311f
+C1231 bit0_fa_y 0 1.35984f
+C1232 clk 0 22.28351f
+C1233 a0 0 1.22058f
+C1234 bit0_ld_out 0 1.12632f
+C1235 bit0_rab 0 2.86093f
+C1236 rb0 0 1.04425f
+C1237 bit0_rbb 0 3.11503f
+C1238 ra0 0 1.29305f
+C1239 g0 0 1.97998f
+C1240 q0 0 2.00666f
+C1241 bit0_fs_x 0 1.39311f
+C1242 bit0_fs_qb 0 1.59554f
+C1243 bit0_fs_y 0 1.35984f
+C1244 s0 0 2.74853f
+C1245 bit0_sum_an 0 1.09405f
+C1246 cinb 0 1.69982f
+C1247 bit1_fb_x 0 1.39311f
+C1248 bit1_fb_y 0 1.35984f
+C1249 b1 0 0.75527f
+C1250 bit1_fa_x 0 1.39311f
+C1251 bit1_fa_y 0 1.35984f
+C1252 a1 0 1.22058f
+C1253 bit1_ld_out 0 1.12632f
+C1254 bit1_rab 0 2.86093f
+C1255 rb1 0 1.04425f
+C1256 bit1_rbb 0 3.11503f
+C1257 ra1 0 1.29305f
+C1258 q1 0 1.79147f
+C1259 bit1_fs_x 0 1.39311f
+C1260 bit1_fs_qb 0 1.59554f
+C1261 bit1_fs_y 0 1.35984f
+C1262 s1 0 2.74853f
+C1263 bit1_sum_an 0 1.09405f
+.ends

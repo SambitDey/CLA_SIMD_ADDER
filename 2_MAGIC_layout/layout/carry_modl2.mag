@@ -1,0 +1,95 @@
+magic
+tech scmos
+timestamp 1
+<< metal2 >>
+rect 2 76 7 81
+rect 11 81 16 86
+rect 236 76 241 81
+rect 245 81 250 86
+rect 353 85 358 90
+rect 362 76 367 81
+rect 371 81 376 86
+rect 389 90 394 95
+rect 470 55 475 60
+rect 479 76 484 81
+rect 488 81 493 86
+rect 506 90 511 95
+rect 587 55 592 60
+rect 596 76 601 81
+rect 605 81 610 86
+rect 623 90 628 95
+rect 704 55 709 60
+<< m234contact >>
+rect 20 18 25 23
+rect 38 36 43 41
+rect 137 108 142 113
+rect 254 18 259 23
+rect 263 36 268 41
+rect 272 99 277 104
+rect 299 108 304 113
+rect 380 18 385 23
+rect 398 36 403 41
+rect 407 54 412 59
+rect 416 108 421 113
+rect 434 99 439 104
+rect 497 18 502 23
+rect 515 36 520 41
+rect 524 99 529 104
+rect 533 108 538 113
+rect 551 54 556 59
+rect 614 18 619 23
+rect 632 36 637 41
+rect 650 108 655 113
+rect 668 99 673 104
+<< metal4 >>
+rect 20 18 619 23
+rect 38 36 637 41
+rect 137 108 655 113
+rect 272 99 439 104
+rect 407 54 556 59
+rect 524 99 673 104
+use mcc_foot foot
+timestamp 1
+transform 1 0 0 0 1 0
+box 0 0 234 127
+use mcc_bit0 bit0
+timestamp 1
+transform 1 0 234 0 1 0
+box 0 0 126 127
+use mcc_bit1 bit1
+timestamp 1
+transform 1 0 360 0 1 0
+box 0 0 117 127
+use mcc_bit2 bit2
+timestamp 1
+transform 1 0 477 0 1 0
+box 0 0 117 127
+use mcc_bit3 bit3
+timestamp 1
+transform 1 0 594 0 1 0
+box 0 0 117 127
+<< labels >>
+rlabel metal3 138 109 139 110 0 n0
+rlabel metal3 273 100 274 101 0 n1
+rlabel metal3 408 55 409 56 0 n2
+rlabel metal3 525 100 526 101 0 n3
+rlabel metal3 39 37 40 38 0 vg
+rlabel metal2 471 57 472 58 0 c2
+rlabel metal2 588 57 589 58 0 c3
+rlabel metal2 705 57 706 58 0 c4
+rlabel metal2 354 87 355 88 0 c1
+rlabel metal2 3 78 4 79 0 ev
+rlabel metal2 12 83 13 84 0 c0
+rlabel metal3 21 19 22 20 0 pre_b
+rlabel metal2 237 78 238 79 0 p0
+rlabel metal2 246 83 247 84 0 g0
+rlabel metal2 363 78 364 79 0 p1
+rlabel metal2 372 83 373 84 0 g1
+rlabel metal2 390 92 391 93 0 gp10
+rlabel metal2 480 78 481 79 0 p2
+rlabel metal2 489 83 490 84 0 g2
+rlabel metal2 507 92 508 93 0 gp20
+rlabel metal2 597 78 598 79 0 p3
+rlabel metal2 606 83 607 84 0 g3
+rlabel metal2 624 92 625 93 0 gp30
+<< end >>

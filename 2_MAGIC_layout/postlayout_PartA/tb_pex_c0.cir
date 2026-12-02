@@ -1,0 +1,36 @@
+tb_pex_c0
+.include TSMC_180nm.txt
+.include cla4_top_pex.cir
+.param SUPPLY=1.8
+.global vdd gnd
+
+VDD vdd gnd {SUPPLY}
+V_CK ck0 gnd pulse(0 {SUPPLY} 1.99n 20p 20p 0.98n 2n)
+V_A0 a0 gnd {SUPPLY}
+V_A1 a1 gnd {SUPPLY}
+V_A2 a2 gnd {SUPPLY}
+V_A3 a3 gnd {SUPPLY}
+V_B0 b0 gnd 0
+V_B1 b1 gnd 0
+V_B2 b2 gnd 0
+V_B3 b3 gnd 0
+V_CI cin gnd pwl(0 0 6.875n 0 6.925n {SUPPLY} 8.3n {SUPPLY} 8.35n 0)
+
+X_DUT a0 a1 a2 a3 b0 b1 b2 b3 cin clk q0 q1 q2 q3 q4
++ ra0 ra1 ra2 ra3 rb0 rb1 rb2 rb3 s0 s1 s2 s3 c4 ck0 cla4_top
+
+.control
+    tran 1p 9n
+    meas tran s0_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s0) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s1_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s1) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s2_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s2) VAL=0.9 FALL=1 TD=6.8n
+    meas tran s3_hl TRIG v(cin) VAL=0.9 RISE=1 TARG v(s3) VAL=0.9 FALL=1 TD=6.8n
+    meas tran c4_lh TRIG v(cin) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 RISE=1 TD=6.8n
+    compose tpd values $&s0_hl $&s1_hl $&s2_hl $&s3_hl $&c4_lh
+    let tpd_max = vecmax(tpd)
+    echo "=== C0 0->1, A=1111 B=0000: propagation delays ==="
+    print s0_hl s1_hl s2_hl s3_hl c4_lh tpd_max
+    set curplottitle="Sambit Dey 2025112018 Part1 Q9 - post-layout critical path C0 0->1, A=1111 B=0000"
+    plot v(clk) v(x_dut.ev)+2 v(cin)+4 v(s0)+6 v(s1)+8 v(s2)+10 v(s3)+12 v(c4)+14 xlimit 6n 8.8n
+.endc
+.end
